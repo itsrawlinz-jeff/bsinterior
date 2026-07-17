@@ -1,0 +1,4215 @@
+CREATE TABLE `tbl_access` (
+  `id` int(11) NOT NULL,
+  `module_name` varchar(55) CHARACTER SET utf32 COLLATE utf32_general_ci DEFAULT NULL,
+  `function_name` varchar(55) CHARACTER SET utf32 COLLATE utf32_general_ci DEFAULT NULL,
+  `label_name` varchar(100) CHARACTER SET utf32 COLLATE utf32_general_ci DEFAULT NULL,
+  `parent_id` int(11) DEFAULT NULL,
+  `main_module_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) CHARACTER SET utf32 COLLATE utf32_general_ci DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `tbl_access` (`id`, `module_name`, `function_name`, `label_name`, `parent_id`, `main_module_id`, `del_status`) VALUES
+(1, 'Setting', NULL, 'Setting', NULL, 1, 'Live'),
+(2, '', 'edit', 'Edit Setting', 1, NULL, 'Live'),
+(3, 'Denomination', NULL, 'Denomination', NULL, 1, 'Live'),
+(4, '', 'add', 'Add Denomination', 3, NULL, 'Live'),
+(5, '', 'edit', 'Edit Denomination', 3, NULL, 'Live'),
+(6, '', 'delete', 'Delete Denomination', 3, NULL, 'Live'),
+(7, '', 'list', 'List Denomination', 3, NULL, 'Live'),
+(8, 'Tax Setting', NULL, 'Tax Setting', NULL, 1, 'Live'),
+(9, '', 'edit', 'Edit Tax', 8, NULL, 'Live'),
+(10, 'Email Setting', NULL, 'Email Setting', NULL, 1, 'Live'),
+(11, '', 'edit', 'Edit Email Setting', 10, NULL, 'Live'),
+(12, 'SMS Setting', NULL, 'SMS Setting', NULL, 1, 'Live'),
+(13, '', 'edit', 'Edit SMS Setting', 12, NULL, 'Live'),
+(14, 'Printer Setup', NULL, 'Printer Setup', NULL, 1, 'Live'),
+(15, '', 'add', 'Add Printer', 14, NULL, 'Live'),
+(16, '', 'edit', 'Edit Pinter', 14, NULL, 'Live'),
+(17, '', 'delete', 'Delete Printer', 14, NULL, 'Live'),
+(18, '', 'list', 'List Printer', 14, NULL, 'Live'),
+(19, 'Print Server Configuration', NULL, 'Print Server Configuration', NULL, 1, 'Live'),
+(20, '', 'edit', 'Edit Print Server Configuration', 19, NULL, 'Live'),
+(21, 'Assign Printer', NULL, 'Assign Printer', NULL, 1, 'Live'),
+(22, '', 'edit', 'Edit Assign Printer', 21, NULL, 'Live'),
+(23, 'White Label', NULL, 'White Label', NULL, 1, 'Live'),
+(24, '', 'edit', 'Edit White Label', 23, NULL, 'Live'),
+(25, 'Outlet', NULL, 'Outlet', NULL, 2, 'Live'),
+(26, '', 'add', 'Add Outlet', 25, NULL, 'Live'),
+(27, '', 'edit', 'Edit Outlet', 25, NULL, 'Live'),
+(28, '', 'delete', 'Delete Outlet', 25, NULL, 'Live'),
+(29, '', 'list', 'List Outlet', 25, NULL, 'Live'),
+(30, 'Dashboard', NULL, 'Dashboard', NULL, 3, 'Live'),
+(31, '', 'view', 'View Dashboard', 30, NULL, 'Live'),
+(32, 'Fixed Asset Item', NULL, 'Fixed Asset Item', NULL, 4, 'Live'),
+(33, '', 'add', 'Add Item', 32, NULL, 'Live'),
+(34, '', 'edit', 'Edit Item', 32, NULL, 'Live'),
+(35, '', 'delete', 'Delete Item', 32, NULL, 'Live'),
+(36, '', 'list', 'List Item', 32, NULL, 'Live'),
+(37, 'Fixed Asset Stock', NULL, 'Fixed Asset Stock', NULL, 4, 'Live'),
+(38, '', 'add', 'Add Stock In', 37, NULL, 'Live'),
+(39, '', 'edit', 'Edit Stock In', 37, NULL, 'Live'),
+(40, '', 'delete', 'Delete Stock In', 37, NULL, 'Live'),
+(41, '', 'list', 'List Stock In', 37, NULL, 'Live'),
+(42, 'Fixed Asset Stock Out', NULL, 'Fixed Asset Stock Out', NULL, 4, 'Live'),
+(43, '', 'add', 'Add Stock Out', 42, NULL, 'Live'),
+(44, '', 'edit', 'Edit Stock Out', 42, NULL, 'Live'),
+(45, '', 'delete', 'Delete Stock Out', 42, NULL, 'Live'),
+(46, '', 'list', 'List Stock Out', 42, NULL, 'Live'),
+(47, 'Fixed Asset Stock', NULL, 'Fixed Asset Stock', NULL, 4, 'Live'),
+(48, '', 'view', 'View Stock', 47, NULL, 'Live'),
+(49, 'Items', NULL, 'Items', NULL, 5, 'Live'),
+(50, '', 'add', 'Add Item', 49, NULL, 'Live'),
+(51, '', 'edit', 'Edit Item', 49, NULL, 'Live'),
+(52, '', 'view', 'View Item', 49, NULL, 'Live'),
+(53, '', 'delete', 'Delete Item', 49, NULL, 'Live'),
+(54, '', 'list', 'List Item', 49, NULL, 'Live'),
+(55, '', 'upload_item', 'Bulk Upload Item', 49, NULL, 'Live'),
+(56, '', 'upload_photo', 'Bulk Upload Photo', 49, NULL, 'Live'),
+(57, '', 'bulkdelete', 'Bulk Delete', 49, NULL, 'Live'),
+(58, '', 'print_barcode', 'Print Barcode', 49, NULL, 'Live'),
+(59, '', 'print_label', 'Print Label', 49, NULL, 'Live'),
+(60, 'Item Category', NULL, 'Item Category', NULL, 5, 'Live'),
+(61, '', 'add', 'Add Category', 60, NULL, 'Live'),
+(62, '', 'edit', 'Edit Category', 60, NULL, 'Live'),
+(63, '', 'delete', 'Delete Category', 60, NULL, 'Live'),
+(64, '', 'list', 'List Category', 60, NULL, 'Live'),
+(65, 'Unit', NULL, 'Unit', NULL, 5, 'Live'),
+(66, '', 'add', 'Add Unit', 65, NULL, 'Live'),
+(67, '', 'edit', 'Edit Unit', 65, NULL, 'Live'),
+(68, '', 'delete', 'Delete Unit', 65, NULL, 'Live'),
+(69, '', 'list', 'List Unit', 65, NULL, 'Live'),
+(70, 'Variation Attribute', NULL, 'Variation Attribute', NULL, 5, 'Live'),
+(71, '', 'add', 'Add Variation Attribute', 70, NULL, 'Live'),
+(72, '', 'edit', 'Edit Variation Attribute', 70, NULL, 'Live'),
+(73, '', 'delete', 'Delete Variation Attribute', 70, NULL, 'Live'),
+(74, '', 'list', 'List Variation Attribute', 70, NULL, 'Live'),
+(75, 'Servicing', NULL, 'Servicing', NULL, 6, 'Live'),
+(76, '', 'add', 'Add Servicing', 75, NULL, 'Live'),
+(77, '', 'edit', 'Edit Servicing', 75, NULL, 'Live'),
+(78, '', 'delete', 'Delete Servicing', 75, NULL, 'Live'),
+(79, '', 'list', 'List Servicing', 75, NULL, 'Live'),
+(80, 'Warranty', NULL, 'Warranty', NULL, 6, 'Live'),
+(81, '', 'add', 'Add Warranty Product', 80, NULL, 'Live'),
+(82, '', 'edit', 'Edit Warranty Product', 80, NULL, 'Live'),
+(83, '', 'delete', 'Delete Warranty Product', 80, NULL, 'Live'),
+(84, '', 'list', 'List Warranty Product', 80, NULL, 'Live'),
+(85, 'Warranty Checking', NULL, 'Warranty Checking', NULL, 6, 'Live'),
+(86, '', 'filter', 'Warranty Checking', 85, NULL, 'Live'),
+(87, 'Salary', NULL, 'Salary', NULL, 7, 'Live'),
+(88, '', 'add', 'Add Salary', 87, NULL, 'Live'),
+(89, '', 'edit', 'Edit Salary', 87, NULL, 'Live'),
+(90, '', 'delete', 'Delete Salary', 87, NULL, 'Live'),
+(91, '', 'list', 'List Salary', 87, NULL, 'Live'),
+(92, '', 'print', 'Print Salary', 87, NULL, 'Live'),
+(93, 'Installment Customer', NULL, 'Installment Customer', NULL, 8, 'Live'),
+(94, '', 'add', 'Add Installment Customer', 93, NULL, 'Live'),
+(95, '', 'edit', 'Edit Installment Customer', 93, NULL, 'Live'),
+(96, '', 'view', 'View Installment Customer', 93, NULL, 'Live'),
+(97, '', 'delete', 'Delete Installment Customer', 93, NULL, 'Live'),
+(98, '', 'list', 'List Installment Customer', 93, NULL, 'Live'),
+(99, '', 'sms_send', 'Send SMS To Due Customer', 93, NULL, 'Live'),
+(100, 'Installment Sale', NULL, 'Installment Sale', NULL, 8, 'Live'),
+(101, '', 'add', 'Add Installment Sale', 100, NULL, 'Live'),
+(102, '', 'edit', 'Edit Installment Sale', 100, NULL, 'Live'),
+(103, '', 'view', 'View Installment Sale', 100, NULL, 'Live'),
+(104, '', 'delete', 'Delete Installment Sale', 100, NULL, 'Live'),
+(105, '', 'list', 'List Installment Sale', 100, NULL, 'Live'),
+(106, '', 'print', 'Print Installment Sale Invoice', 100, NULL, 'Live'),
+(107, '', 'installment_collection', 'Installment Collection', 100, NULL, 'Live'),
+(108, '', 'due_installment', 'Due Installment', 100, NULL, 'Live'),
+(109, 'Purchase', NULL, 'Purchase', NULL, 9, 'Live'),
+(110, '', 'add', 'Add Purchase', 109, NULL, 'Live'),
+(111, '', 'edit', 'Edit Purchase', 109, NULL, 'Live'),
+(112, '', 'view', 'View Purchase', 109, NULL, 'Live'),
+(113, '', 'delete', 'Delete Purchase', 109, NULL, 'Live'),
+(114, '', 'list', 'List Purchase', 109, NULL, 'Live'),
+(115, '', 'print', 'Print Purchase Invoice', 109, NULL, 'Live'),
+(116, '', 'print_barcode', 'Print Barcode Invoice', 109, NULL, 'Live'),
+(117, 'Supplier', NULL, 'Supplier', NULL, 9, 'Live'),
+(118, '', 'add', 'Add Supplier', 117, NULL, 'Live'),
+(119, '', 'edit', 'Edit Supplier', 117, NULL, 'Live'),
+(120, '', 'view', 'View Supplier', 117, NULL, 'Live'),
+(121, '', 'delete', 'Delete Supplier', 117, NULL, 'Live'),
+(122, '', 'list', 'List Supplier', 117, NULL, 'Live'),
+(123, '', 'debit_supplier', 'Debit Supplier', 117, NULL, 'Live'),
+(124, '', 'credit_supplier', 'Credit Supplier', 117, NULL, 'Live'),
+(125, 'Transfer', NULL, 'Transfer', NULL, 9, 'Live'),
+(126, '', 'add', 'Add Transfer', 125, NULL, 'Live'),
+(127, '', 'edit', 'Edit Transfer', 125, NULL, 'Live'),
+(128, '', 'view', 'View Transfer', 125, NULL, 'Live'),
+(129, '', 'delete', 'Delete Transfer', 125, NULL, 'Live'),
+(130, '', 'list', 'List Transfer', 125, NULL, 'Live'),
+(131, '', 'status_change', 'Status Change', 125, NULL, 'Live'),
+(132, '', 'challan_invoice', 'Challan Invoice', 125, NULL, 'Live'),
+(133, 'Promotion', NULL, 'Promotion', NULL, 12, 'Live'),
+(134, '', 'add', 'Add Promotion', 133, NULL, 'Live'),
+(135, '', 'edit', 'Edit Promotion', 133, NULL, 'Live'),
+(136, '', 'delete', 'Delete Promotion', 133, NULL, 'Live'),
+(137, '', 'list', 'List Promotion', 133, NULL, 'Live'),
+(138, 'Sale', NULL, 'Sale', NULL, 12, 'Live'),
+(139, '', 'pos', 'POS', 138, NULL, 'Live'),
+(140, '', 'add', 'Add Sale', 138, NULL, 'Live'),
+(141, '', 'edit', 'Edit Sale', 138, NULL, 'Live'),
+(142, '', 'delete', 'Delete Sale', 138, NULL, 'Live'),
+(143, '', 'list', 'List Sale', 138, NULL, 'Live'),
+(144, '', 'invoice', 'Print Sale Invoice', 138, NULL, 'Live'),
+(145, '', 'challan', 'Print Challan', 138, NULL, 'Live'),
+(146, '', 'delivery_status', 'Delivery Status', 138, NULL, 'Live'),
+(147, 'Customer', NULL, 'Customer', NULL, 12, 'Live'),
+(148, '', 'add', 'Add Customer', 147, NULL, 'Live'),
+(149, '', 'edit', 'Edit Customer', 147, NULL, 'Live'),
+(150, '', 'view', 'View Customer', 147, NULL, 'Live'),
+(151, '', 'delete', 'Delete Customer', 147, NULL, 'Live'),
+(152, '', 'list', 'List Customer', 147, NULL, 'Live'),
+(153, '', 'bulk_upload', 'Bulk Customer Upload', 147, NULL, 'Live'),
+(154, 'Customer Group', NULL, 'Customer Group', NULL, 12, 'Live'),
+(155, '', 'add', 'Add Customer Group', 154, NULL, 'Live'),
+(156, '', 'edit', 'Edit Customer Group', 154, NULL, 'Live'),
+(157, '', 'delete', 'Delete Customer Group', 154, NULL, 'Live'),
+(158, '', 'list', 'List Customer Group', 154, NULL, 'Live'),
+(159, 'Delivery Partner', NULL, 'Delivery Partner', NULL, 12, 'Live'),
+(160, '', 'add', 'Add Delivery Partner', 159, NULL, 'Live'),
+(161, '', 'edit', 'Edit Delivery Partner', 159, NULL, 'Live'),
+(162, '', 'delete', 'Delete Delivery Partner', 159, NULL, 'Live'),
+(163, '', 'list', 'List Delivery Partner', 159, NULL, 'Live'),
+(164, 'Stock', NULL, 'Stock', NULL, 14, 'Live'),
+(165, '', 'view', 'View Stock', 164, NULL, 'Live'),
+(166, 'Damage', NULL, 'Damage', NULL, 15, 'Live'),
+(167, '', 'add', 'Add Damage', 166, NULL, 'Live'),
+(168, '', 'edit', 'Edit Damage', 166, NULL, 'Live'),
+(169, '', 'view', 'View Damage', 166, NULL, 'Live'),
+(170, '', 'delete', 'Delete Damage', 166, NULL, 'Live'),
+(171, '', 'list', 'List Damage', 166, NULL, 'Live'),
+(172, 'Expense', NULL, 'Expense', NULL, 16, 'Live'),
+(173, '', 'add', 'Add Expense', 172, NULL, 'Live'),
+(174, '', 'edit', 'Edit Expense', 172, NULL, 'Live'),
+(175, '', 'delete', 'Delete Expense', 172, NULL, 'Live'),
+(176, '', 'list', 'List Expense', 172, NULL, 'Live'),
+(177, 'Expense Category', NULL, 'Expense Category', NULL, 16, 'Live'),
+(178, '', 'add', 'Add Expense Category', 177, NULL, 'Live'),
+(179, '', 'edit', 'Edit Expense Category', 177, NULL, 'Live'),
+(180, '', 'delete', 'Delete Expense Category', 177, NULL, 'Live'),
+(181, '', 'list', 'List Expense Category', 177, NULL, 'Live'),
+(182, 'Income', NULL, 'Income', NULL, 17, 'Live'),
+(183, '', 'add', 'Add Income', 182, NULL, 'Live'),
+(184, '', 'edit', 'Edit Income', 182, NULL, 'Live'),
+(185, '', 'delete', 'Delete Income', 182, NULL, 'Live'),
+(186, '', 'list', 'List Income', 182, NULL, 'Live'),
+(187, 'Income Category', NULL, 'Income Category', NULL, 17, 'Live'),
+(188, '', 'add', 'Add Income Category', 187, NULL, 'Live'),
+(189, '', 'edit', 'Edit Income Category', 187, NULL, 'Live'),
+(190, '', 'delete', 'Delete Income Category', 187, NULL, 'Live'),
+(191, '', 'list', 'List Income Category', 187, NULL, 'Live'),
+(192, 'Supplier Payment', NULL, 'Supplier Payment', NULL, 18, 'Live'),
+(193, '', 'add', 'Add Supplier Payment', 192, NULL, 'Live'),
+(194, '', 'edit', 'Edit Supplier Payment', 192, NULL, 'Live'),
+(195, '', 'delete', 'Delete Supplier Payment', 192, NULL, 'Live'),
+(196, '', 'list', 'List Supplier Payment', 192, NULL, 'Live'),
+(197, '', 'receipt', 'Receipt Supplier Payment', 192, NULL, 'Live'),
+(198, 'Customer Due Receive', NULL, 'Customer Due Receive', NULL, 19, 'Live'),
+(199, '', 'add', 'Add Customer Due Receive', 198, NULL, 'Live'),
+(200, '', 'edit', 'Edit Customer Due Receive', 198, NULL, 'Live'),
+(201, '', 'delete', 'Delete Customer Due Receive', 198, NULL, 'Live'),
+(202, '', 'list', 'List Customer Due Receive', 198, NULL, 'Live'),
+(203, '', 'print', 'Print Customer Due Receive Invoice', 198, NULL, 'Live'),
+(204, 'Sale Return', NULL, 'Sale Return', NULL, 20, 'Live'),
+(205, '', 'add', 'Add Sale Return', 204, NULL, 'Live'),
+(206, '', 'edit', 'Edit Sale Return', 204, NULL, 'Live'),
+(207, '', 'view', 'View Sale Return', 204, NULL, 'Live'),
+(208, '', 'delete', 'Delete Sale Return', 204, NULL, 'Live'),
+(209, '', 'list', 'List Sale Return', 204, NULL, 'Live'),
+(210, '', 'print', 'Print Sale Return Invoice', 204, NULL, 'Live'),
+(211, 'Purchase Return', NULL, 'Purchase Return', NULL, 21, 'Live'),
+(212, '', 'add', 'Add Purchase Return', 211, NULL, 'Live'),
+(213, '', 'edit', 'Edit Purchase Return', 211, NULL, 'Live'),
+(214, '', 'view', 'View Purchase Return', 211, NULL, 'Live'),
+(215, '', 'delete', 'Delete Purchase Return', 211, NULL, 'Live'),
+(216, '', 'list', 'List Purchase Return', 211, NULL, 'Live'),
+(217, '', 'print', 'Print Purchase Return Invoice', 211, NULL, 'Live'),
+(218, 'Accounting', NULL, 'Accounting', NULL, 22, 'Live'),
+(219, '', 'add', 'Add Accounting', 218, NULL, 'Live'),
+(220, '', 'edit', 'Edit Accounting', 218, NULL, 'Live'),
+(221, '', 'delete', 'Delete Accounting', 218, NULL, 'Live'),
+(222, '', 'list', 'List Accounting', 218, NULL, 'Live'),
+(223, 'Deposit', NULL, 'Deposit', NULL, 22, 'Live'),
+(224, '', 'add', 'Add Deposit', 223, NULL, 'Live'),
+(225, '', 'edit', 'Edit Deposit', 223, NULL, 'Live'),
+(226, '', 'delete', 'Delete Deposit', 223, NULL, 'Live'),
+(227, '', 'list', 'List Deposit', 223, NULL, 'Live'),
+(228, 'Balance Statement', NULL, 'Balance Statement', NULL, 22, 'Live'),
+(229, '', 'list', 'Balance Statement', 228, NULL, 'Live'),
+(230, 'Trial Balance', NULL, 'Trial Balance', NULL, 22, 'Live'),
+(231, '', 'list', 'Trial Balance', 230, NULL, 'Live'),
+(232, 'Balance Sheet', NULL, 'Balance Sheet', NULL, 22, 'Live'),
+(233, '', 'list', 'Balance Sheet', 232, NULL, 'Live'),
+(234, 'Attendance', NULL, 'Attendance', NULL, 23, 'Live'),
+(235, '', 'add', 'Add Attendance', 234, NULL, 'Live'),
+(236, '', 'edit', 'Edit Attendance', 234, NULL, 'Live'),
+(237, '', 'delete', 'Delete Attendance', 234, NULL, 'Live'),
+(238, '', 'list', 'List Attendance', 234, NULL, 'Live'),
+(239, 'Quatation', NULL, 'Quatation', NULL, 24, 'Live'),
+(240, '', 'add', 'Add Quatation', 239, NULL, 'Live'),
+(241, '', 'edit', 'Edit Quatation', 239, NULL, 'Live'),
+(242, '', 'view', 'View Quatation', 239, NULL, 'Live'),
+(243, '', 'delete', 'Delete Quatation', 239, NULL, 'Live'),
+(244, '', 'list', 'List Quatation', 239, NULL, 'Live'),
+(245, '', 'copy', 'Copy Quatation', 239, NULL, 'Live'),
+(246, '', 'print', 'Print Quatation', 239, NULL, 'Live'),
+(247, 'Update Software', NULL, 'Update Software', NULL, 25, 'Live'),
+(248, '', 'update', 'Update Software', 247, NULL, 'Live'),
+(249, 'Report', NULL, 'Report', NULL, 26, 'Live'),
+(250, '', 'register_report', 'Register Report', 249, NULL, 'Live'),
+(251, '', 'customer_receive_report', 'Customer Receive Report', 249, NULL, 'Live'),
+(252, '', 'daily_summary_report', 'Daily Summary Report', 249, NULL, 'Live'),
+(253, '', 'sale_report', 'Sale Report', 249, NULL, 'Live'),
+(254, '', 'service_sale_report', 'Service Sale Report', 249, NULL, 'Live'),
+(255, '', 'employee_sale_report', 'Employee Sale Report', 249, NULL, 'Live'),
+(256, '', 'product_sale_report', 'Product Sale Report', 249, NULL, 'Live'),
+(257, '', 'detailed_sale_report', 'Detailed Sale Report', 249, NULL, 'Live'),
+(258, '', 'stock_report', 'Stock Report', 249, NULL, 'Live'),
+(259, '', 'low_stock_report', 'Low Stock Report', 249, NULL, 'Live'),
+(260, '', 'profit_loss_report', 'Profit Loss Report', 249, NULL, 'Live'),
+(261, '', 'product_profit_report', 'Product Profit Report', 249, NULL, 'Live'),
+(262, '', 'attendance_report', 'Attendance Report', 249, NULL, 'Live'),
+(263, '', 'supplier_ledger', 'Supplier Ledger', 249, NULL, 'Live'),
+(264, '', 'supplier_balance_report', 'Supplier Balance Report', 249, NULL, 'Live'),
+(265, '', 'customer_balance_report', 'Customer Balance Report', 249, NULL, 'Live'),
+(266, '', 'customer_ledger', 'Customer Ledger', 249, NULL, 'Live'),
+(267, '', 'purchase_report', 'Purchase Report', 249, NULL, 'Live'),
+(268, '', 'product_purchase_report', 'Product Purchase Report', 249, NULL, 'Live'),
+(269, '', 'expense_report', 'Expense Report', 249, NULL, 'Live'),
+(270, '', 'income_report', 'Income Report', 249, NULL, 'Live'),
+(271, '', 'salary_report', 'Salary Report', 249, NULL, 'Live'),
+(272, '', 'purchase_return_report', 'Purchase Return Report', 249, NULL, 'Live'),
+(273, '', 'sale_return_report', 'Sale Return Report', 249, NULL, 'Live'),
+(274, '', 'damage_report', 'Damage Report', 249, NULL, 'Live'),
+(275, '', 'installment_report', 'Installment Report', 249, NULL, 'Live'),
+(276, '', 'installment_due_report', 'Installment Due Report', 249, NULL, 'Live'),
+(277, '', 'tax_report', 'Tax Report', 249, NULL, 'Live'),
+(278, '', 'servicing_report', 'Servicing Report', 249, NULL, 'Live'),
+(279, '', 'item_tracing_report', 'Item Tracing Report', 249, NULL, 'Live'),
+(280, '', 'price_history_report', 'Price History Report', 249, NULL, 'Live'),
+(281, '', 'cash_flow_report', 'Cash Flow Report', 249, NULL, 'Live'),
+(282, 'Roll', NULL, 'Roll', NULL, 27, 'Live'),
+(283, '', 'add', 'Add Role', 282, NULL, 'Live'),
+(284, '', 'edit', 'Edit Role', 282, NULL, 'Live'),
+(285, '', 'delete', 'Delete Role', 282, NULL, 'Live'),
+(286, '', 'list', 'List Role', 282, NULL, 'Live'),
+(287, 'Employee', NULL, 'Employee', NULL, 27, 'Live'),
+(288, '', 'add', 'Add Employee', 287, NULL, 'Live'),
+(289, '', 'edit', 'Edit Employee', 287, NULL, 'Live'),
+(290, '', 'delete', 'Delete Employee', 287, NULL, 'Live'),
+(291, '', 'list', 'List Employee', 287, NULL, 'Live'),
+(292, '', 'change_profile', 'Change Profile', 287, NULL, 'Live'),
+(293, '', 'change_password', 'Change Password', 287, NULL, 'Live'),
+(294, '', 'set_security_quatation', 'Set Security Quatation', 287, NULL, 'Live'),
+(295, '', 'activate_user', 'Activate User', 287, NULL, 'Live'),
+(296, '', 'deactivate_user', 'Deactivate User', 287, NULL, 'Live'),
+(297, 'Brand', NULL, 'Brand', NULL, 5, 'Live'),
+(298, '', 'add', 'Add Brand', 297, NULL, 'Live'),
+(299, '', 'edit', 'Edit Brand', 297, NULL, 'Live'),
+(300, '', 'delete', 'Delete Brand', 297, NULL, 'Live'),
+(301, '', 'list', 'List Brand', 297, NULL, 'Live'),
+(302, 'POS Category Sorting', NULL, 'POS Category Sorting', NULL, 5, 'Live'),
+(303, '', 'sort', 'Sort Category List', 302, NULL, 'Live'),
+(304, 'Rack', NULL, 'Rack', NULL, 5, 'Live'),
+(305, '', 'add', 'Add Rack', 304, NULL, 'Live'),
+(306, '', 'edit', 'Edit Rack', 304, NULL, 'Live'),
+(307, '', 'delete', 'Delete Rack', 304, NULL, 'Live'),
+(308, '', 'list', 'List Rack', 304, NULL, 'Live'),
+(309, '', 'status', 'Status Change', 75, NULL, 'Live'),
+(310, '', 'print', 'Print', 75, NULL, 'Live'),
+(311, 'Multiple Currency', NULL, 'Multiple Currency', NULL, 1, 'Live'),
+(312, '', 'add', 'Add Multiple Currency', 311, NULL, 'Live'),
+(313, '', 'edit', 'Edit Multiple Currency', 311, NULL, 'Live'),
+(314, '', 'delete', 'Delete Multiple Currency', 311, NULL, 'Live'),
+(315, '', 'list', 'List Multiple Currency', 311, NULL, 'Live'),
+(316, '', 'zReport', 'Z Report', 249, NULL, 'Live'),
+(317, '', 'discountPermission', 'Discount Permission', 287, NULL, 'Live'),
+(318, 'Uninstall License', NULL, 'Uninstall License', NULL, 25, 'Live'),
+(319, '', 'uninstall', 'Uninstall License', 318, NULL, 'Live'),
+(320, 'Notification', NULL, 'Notification', NULL, 1, 'Live'),
+(321, '', 'list', 'List', 320, NULL, 'Live'),
+(322, '', 'unreadList', 'Unread List', 320, NULL, 'Live'),
+(323, '', 'marakAllAsRead', 'Mark All As Read', 320, NULL, 'Live'),
+(324, '', 'delete', 'Delete', 320, NULL, 'Live'),
+(325, 'Dummy Data', NULL, 'Dummy Data', NULL, 1, 'Live'),
+(326, '', 'add_dummy_data', 'Import Dummy Data', 325, NULL, 'Live'),
+(327, 'WhatsApp Setting', NULL, 'WhatsApp Setting', NULL, 1, 'Live'),
+(328, '', 'whatsappSetting', 'WhatsApp Setting', 327, NULL, 'Live'),
+(329, 'Delete Dummy Data', NULL, 'Delete Dummy Data', NULL, 1, 'Live'),
+(330, '', 'deleteDummyData', 'Delete Dummy Data', 329, NULL, 'Live'),
+(331, 'Wipe Transactional Data', NULL, 'Wipe Transactional Data', NULL, 1, 'Live'),
+(332, '', 'wipeTransactionalData', 'Wipe Transactional Data', 331, NULL, 'Live'),
+(333, 'Wipe All Data', NULL, 'Wipe All Data', NULL, 1, 'Live'),
+(334, '', 'wipeAllData', 'Wipe All Data', 333, NULL, 'Live'),
+(335, 'Payment Gateway', NULL, 'Payment Gateway', NULL, 1, 'Live'),
+(336, '', 'edit', 'Edit Payment Gateway', 335, NULL, 'Live'),
+(337, '', 'salePriceModify', 'Sale Price Modify', 287, NULL, 'Live'),
+(338, '', 'available_loyalty_point', 'Available Loyalty Point Report', 249, NULL, 'Live'),
+(339, '', 'usage_loyalty_point', 'Usage Loyalty Point Report', 249, NULL, 'Live'),
+(340, 'Counter', NULL, 'Counter', NULL, 1, 'Live'),
+(341, '', 'add', 'Add Counter', 340, NULL, 'Live'),
+(342, '', 'edit', 'Edit Counter', 340, NULL, 'Live'),
+(343, '', 'delete', 'Delete Counter', 340, NULL, 'Live'),
+(344, '', 'list', 'List Counter', 340, NULL, 'Live'),
+(345, '', 'combo_item_report', 'Combo Item Report', 249, NULL, 'Live'),
+(346, '', 'view_purchase_price', 'View Purchase Price', 138, NULL, 'Live'),
+(347, 'Database Backup', NULL, 'Database Backup', NULL, 28, 'Delete'),
+(348, '', 'database_backup', 'Database Backup', 347, NULL, 'Delete'),
+(349, '', 'enable_disable_status', 'Enable Disable Status', 49, NULL, 'Live'),
+(350, 'Booking', NULL, 'Booking', NULL, 29, 'Live'),
+(351, '', 'add', 'Add Booking', 350, NULL, 'Live'),
+(352, '', 'edit', 'Edit Booking', 350, NULL, 'Live'),
+(353, '', 'delete', 'Delete Booking', 350, NULL, 'Live'),
+(354, '', 'list', 'List Booking', 350, NULL, 'Live');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_areas`
+--
+
+CREATE TABLE `tbl_areas` (
+  `id` int(11) NOT NULL,
+  `area_name` varchar(55) DEFAULT NULL,
+  `delivary_charge` int(11) DEFAULT NULL,
+  `added_date` varchar(25) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+CREATE TABLE `tbl_attendance` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
+  `employee_id` int(11) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `in_time` time DEFAULT NULL,
+  `out_time` time DEFAULT NULL,
+  `note` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
+  `is_closed` int(11) NOT NULL DEFAULT 2,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+
+CREATE TABLE `tbl_banners` (
+  `id` int(11) NOT NULL,
+  `banner_img` varchar(100) DEFAULT NULL,
+  `banner_heading` varchar(255) DEFAULT NULL,
+  `banner_title` varchar(255) DEFAULT NULL,
+  `button_text` varchar(25) DEFAULT NULL,
+  `button_link` varchar(255) DEFAULT NULL,
+  `status` varchar(25) DEFAULT 'Enable',
+  `sort_id` int(11) DEFAULT NULL,
+  `added_date` varchar(25) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+CREATE TABLE `tbl_bookings` (
+  `id` int(11) NOT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `service_seller_id` int(11) DEFAULT NULL,
+  `start_date` varchar(35) DEFAULT NULL,
+  `end_date` varchar(35) DEFAULT NULL,
+  `note` varchar(300) DEFAULT NULL,
+  `status` varchar(25) NOT NULL DEFAULT 'Booked',
+  `outlet_id` int(11) DEFAULT NULL,
+  `added_date` varchar(35) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(10) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+CREATE TABLE `tbl_brands` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) UNSIGNED DEFAULT NULL,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+
+CREATE TABLE `tbl_combo_items` (
+  `id` bigint(55) NOT NULL,
+  `show_invoice` varchar(11) NOT NULL DEFAULT 'Yes',
+  `combo_id` int(11) DEFAULT NULL,
+  `item_id` bigint(55) DEFAULT NULL,
+  `quantity` float DEFAULT NULL,
+  `unit_price` float DEFAULT NULL,
+  `company_id` int(11) NOT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+CREATE TABLE `tbl_combo_item_sales` (
+  `id` bigint(255) NOT NULL,
+  `sale_id` int(11) DEFAULT NULL,
+  `combo_sale_item_id` int(55) DEFAULT NULL,
+  `show_in_invoice` varchar(11) DEFAULT NULL,
+  `combo_item_id` int(55) DEFAULT NULL,
+  `combo_item_type` varchar(25) DEFAULT NULL,
+  `combo_item_qty` float DEFAULT NULL,
+  `combo_item_price` float DEFAULT NULL,
+  `combo_item_seller_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+CREATE TABLE `tbl_companies` (
+  `id` int(11) NOT NULL,
+  `business_name` varchar(55) DEFAULT NULL,
+  `short_name` varchar(11) NOT NULL DEFAULT 'OP',
+  `email` varchar(55) DEFAULT NULL,
+  `date_format` varchar(30) DEFAULT NULL,
+  `zone_name` varchar(30) DEFAULT NULL,
+  `currency` varchar(30) DEFAULT NULL,
+  `currency_position` varchar(20) DEFAULT NULL,
+  `precision` varchar(11) DEFAULT NULL,
+  `default_customer` int(11) DEFAULT 1,
+  `default_cursor_position` varchar(25) DEFAULT NULL,
+  `product_display` varchar(55) DEFAULT NULL,
+  `onscreen_keyboard_status` varchar(55) DEFAULT 'Disable',
+  `default_payment` int(11) DEFAULT NULL,
+  `payment_settings` varchar(500) DEFAULT NULL,
+  `website` varchar(255) DEFAULT NULL,
+  `address` text DEFAULT NULL,
+  `phone` varchar(30) DEFAULT NULL,
+  `invoice_footer` varchar(300) DEFAULT NULL,
+  `letter_head_gap` varchar(11) DEFAULT NULL,
+  `letter_footer_gap` varchar(55) DEFAULT NULL,
+  `invoice_prefix` varchar(11) DEFAULT '',
+  `inv_no_start_from` int(11) DEFAULT NULL,
+  `barcode_setting` varchar(500) DEFAULT NULL,
+  `product_code_start_from` int(11) DEFAULT NULL,
+  `sms_setting_check` varchar(11) DEFAULT NULL,
+  `inv_logo_is_show` varchar(10) DEFAULT NULL,
+  `invoice_logo` varchar(50) DEFAULT NULL,
+  `invoice_configuration` text DEFAULT NULL,
+  `show_hide` varchar(15) DEFAULT '',
+  `item_modal_status` varchar(11) NOT NULL DEFAULT 'No',
+  `whole_price_show_hide` varchar(11) NOT NULL DEFAULT 'No',
+  `i_sale` varchar(11) NOT NULL DEFAULT 'Yes',
+  `collect_tax` varchar(50) DEFAULT NULL,
+  `tax_title` varchar(100) DEFAULT NULL,
+  `tax_registration_no` varchar(100) DEFAULT NULL,
+  `tax_is_gst` varchar(50) DEFAULT NULL,
+  `state_code` varchar(55) DEFAULT NULL,
+  `tax_setting` text DEFAULT NULL,
+  `tax_string` varchar(250) DEFAULT NULL,
+  `sms_enable_status` int(11) DEFAULT NULL,
+  `sms_service_provider` int(11) NOT NULL DEFAULT 0,
+  `sms_details` text DEFAULT NULL,
+  `smtp_type` varchar(20) DEFAULT NULL,
+  `smtp_enable_status` int(11) DEFAULT NULL,
+  `smtp_details` text DEFAULT NULL,
+  `whatsapp_invoice_enable_status` varchar(55) DEFAULT NULL,
+  `whatsapp_share_number` varchar(20) DEFAULT NULL,
+  `language_manifesto` varchar(55) DEFAULT NULL,
+  `e_commerce_checker` varchar(25) DEFAULT 'No',
+  `created_date` varchar(55) DEFAULT NULL,
+  `expired_date` varchar(25) DEFAULT NULL,
+  `plan_id` int(11) DEFAULT NULL,
+  `plan_cost` float DEFAULT NULL,
+  `number_of_maximum_users` int(11) DEFAULT NULL,
+  `number_of_maximum_outlets` int(11) DEFAULT NULL,
+  `number_of_maximum_invoices` int(11) DEFAULT NULL,
+  `access_day` int(11) DEFAULT NULL,
+  `is_active` varchar(11) DEFAULT NULL,
+  `active_code` varchar(55) DEFAULT NULL,
+  `payment_clear` varchar(55) DEFAULT NULL,
+  `is_block_all_user` varchar(55) DEFAULT NULL,
+  `white_label` text DEFAULT NULL,
+  `white_label_status` int(11) DEFAULT 1,
+  `tax_registration_number` varchar(250) DEFAULT NULL,
+  `receipt_printer_invoice` int(11) DEFAULT NULL,
+  `tax_type` int(11) NOT NULL DEFAULT 1,
+  `decimals_separator` varchar(11) DEFAULT '.',
+  `thousands_separator` varchar(11) DEFAULT '',
+  `when_clicking_on_item_in_pos` varchar(25) DEFAULT '2',
+  `purchase_price_show_hide` varchar(11) NOT NULL DEFAULT 'No',
+  `term_conditions` text NOT NULL,
+  `allow_less_sale` varchar(11) NOT NULL,
+  `is_rounding_enable` int(11) DEFAULT NULL,
+  `direct_cart` varchar(11) NOT NULL DEFAULT 'No',
+  `register_content` text DEFAULT NULL,
+  `pos_total_payable_type` float DEFAULT NULL,
+  `installment_days` int(11) DEFAULT NULL,
+  `payment_api_setting` text DEFAULT NULL,
+  `is_loyalty_enable` varchar(55) DEFAULT NULL,
+  `minimum_point_to_redeem` int(11) DEFAULT NULL,
+  `loyalty_rate` float DEFAULT NULL,
+  `api_token` varchar(55) DEFAULT NULL,
+  `whatsapp_app_key` text DEFAULT NULL,
+  `whatsapp_authkey` text DEFAULT NULL,
+  `is_saas` varchar(11) NOT NULL DEFAULT 'No',
+  `login_page` text DEFAULT NULL,
+  `grocery_experience` varchar(11) DEFAULT 'Regular',
+  `generic_name_search_option` varchar(11) NOT NULL DEFAULT 'No',
+  `pre_or_post_payment` int(11) DEFAULT NULL,
+  `added_date` int(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+INSERT INTO `tbl_companies` (`id`, `business_name`, `short_name`, `email`, `date_format`, `zone_name`, `currency`, `currency_position`, `precision`, `default_customer`, `default_cursor_position`, `product_display`, `onscreen_keyboard_status`, `default_payment`, `payment_settings`, `website`, `address`, `phone`, `invoice_footer`, `letter_head_gap`, `letter_footer_gap`, `invoice_prefix`, `inv_no_start_from`, `barcode_setting`, `product_code_start_from`, `sms_setting_check`, `inv_logo_is_show`, `invoice_logo`, `invoice_configuration`, `show_hide`, `item_modal_status`, `whole_price_show_hide`, `i_sale`, `collect_tax`, `tax_title`, `tax_registration_no`, `tax_is_gst`, `state_code`, `tax_setting`, `tax_string`, `sms_enable_status`, `sms_service_provider`, `sms_details`, `smtp_type`, `smtp_enable_status`, `smtp_details`, `whatsapp_invoice_enable_status`, `whatsapp_share_number`, `language_manifesto`, `e_commerce_checker`, `created_date`, `expired_date`, `plan_id`, `plan_cost`, `number_of_maximum_users`, `number_of_maximum_outlets`, `number_of_maximum_invoices`, `access_day`, `is_active`, `active_code`, `payment_clear`, `is_block_all_user`, `white_label`, `white_label_status`, `tax_registration_number`, `receipt_printer_invoice`, `tax_type`, `decimals_separator`, `thousands_separator`, `when_clicking_on_item_in_pos`, `purchase_price_show_hide`, `term_conditions`, `allow_less_sale`, `is_rounding_enable`, `direct_cart`, `register_content`, `pos_total_payable_type`, `installment_days`, `payment_api_setting`, `is_loyalty_enable`, `minimum_point_to_redeem`, `loyalty_rate`, `api_token`, `whatsapp_app_key`, `whatsapp_authkey`, `is_saas`, `login_page`, `grocery_experience`, `generic_name_search_option`, `pre_or_post_payment`, `added_date`, `user_id`, `del_status`) VALUES
+(1, 'Dyan Super Shop', '', 'Dyan@gmail.com', 'm/d/Y', 'Asia/Dhaka', '৳', 'Before Amount', '1', 1, 'Barcode Box', 'Image View', 'Disable', 1, NULL, '', '', '(210) 224-13135', '', '', '', '', 10000, '{\"hide_product_name\":\"false\",\"hide_product_code\":\"false\",\"hide_product_price\":\"false\",\"name_font_size\":\"8\",\"code_font_size\":\"10\",\"price_font_size\":\"16\"}', 10000, 'Yes', 'Yes', '1737289601.png', '{\"schema_type\":\"Y-XXXX\",\"inv_numbering_type\":\"Sequential\",\"inv_number_of_digit\":\"6\",\"inv_start_from\":\"1\",\"inv_prefix\":\"INV-\",\"show_letter_head\":\"No\",\"letter_head_gap\":\"200px\",\"letter_footer_gap\":\"100px\",\"invoice_format_or_size\":\"56mm\",\"invoice_heading\":\"Invoice\",\"invoice_heading_arabic\":\"\",\"invoice_heading_due\":\"Due \",\"invoice_heading_paid\":\"Paid\",\"invoice_no_label\":\"SN\",\"invoice_no_label_arabic\":\"\",\"invoice_date_label\":\"Date\",\"invoice_date_label_arabic\":\"\",\"invoice_show_due_date\":\"Yes\",\"invoice_due_date_label\":\"Due Date\",\"invoice_due_date_label_arabic\":\"\",\"sales_person_label\":\"Sales Person\",\"commission_agent_label\":\"Commission Agent\",\"show_business_name\":\"No\",\"business_name_arabic\":\"\",\"show_business_tax_number\":\"No\",\"business_tax_number_label\":\"Business Tax Number\",\"customer_label\":\"Customer\",\"customer_tax_number_label\":\"Customer Tax Number\",\"show_customer_phone_number\":\"Yes\",\"show_customer_email\":\"Yes\",\"show_customer_address\":\"Yes\",\"item_label\":\"Item\",\"item_label_arabic\":\"\",\"price_label\":\"Price\",\"price_label_arabic\":\"\",\"quantity_label\":\"Qty\",\"quantity_label_arabic\":\"\",\"item_discount_label\":\"Discount\",\"item_discount_label_arabic\":\"\",\"subtotal_label\":\"Subtotal\",\"subtotal_label_arabic\":\"\",\"total_label\":\"Total\",\"total_label_arabic\":\"\",\"total_item_label\":\"Total Item\",\"total_item_label_arabic\":\"\",\"tax_label\":\"Tax\",\"tax_label_arabic\":\"\",\"charge_label\":\"Charge\",\"charge_label_arabic\":\"\",\"discount_label\":\"Discount\",\"discount_label_arabic\":\"\",\"delivery_partner_label\":\"Delivery Partner\",\"delivery_partner_label_arabic\":\"\",\"rounding_label\":\"Rounding\",\"rounding_label_arabic\":\"\",\"total_payable_label\":\"Total Payable\",\"total_payable_label_arabic\":\"\",\"previous_balance_label\":\"Previous Balance\",\"previous_balance_label_arabic\":\"\",\"paid_amount_label\":\"Paid Amount\",\"paid_amount_label_arabic\":\"\",\"due_amount_label\":\"Due Amount\",\"due_amount_label_arabic\":\"\",\"due_receive_label\":\"Due Receive\",\"due_receive_label_arabic\":\"\",\"advance_receive_label\":\"Advance Receive\",\"advance_receive_label_arabic\":\"\",\"given_amount_label\":\"Given Amount\",\"given_amount_label_arabic\":\"\",\"change_amount_label\":\"Change Amount\",\"change_amount_label_arabic\":\"\",\"servicing_charge_label\":\"Servicing Charge\",\"servicing_charge_label_arabic\":\"\",\"show_payment_method\":\"Yes\",\"payment_method_label\":\"Payment Method\",\"payment_method_label_arabic\":\"\",\"show_brand\":\"Yes\",\"show_product_code\":\"Yes\",\"show_product_imei_serial_number\":\"Yes\",\"show_product_image\":\"No\",\"show_warranty_period\":\"Yes\",\"show_warranty_expiry_date\":\"Yes\",\"show_guarantee_period\":\"Yes\",\"show_guarantee_expiry_date\":\"Yes\",\"show_total_in_words\":\"Yes\",\"word_format\":\"Indian\",\"qr_code_option\":\"ZATCA QR Code\",\"qr_code_business\":\"\",\"qr_code_address\":\"\",\"qr_code_taxnumber\":\"\",\"qr_code_invoice_no\":\"\",\"qr_code_invoice_date_time\":\"\",\"qr_code_subtotal\":\"\",\"qr_code_charge\":\"\",\"qr_code_tax\":\"\",\"qr_code_total_payable\":\"\",\"qr_code_customer_name\":\"\",\"qr_code_invoice_url\":\"\",\"qr_code_outlet\":\"\"}', '', '', '', 'Yes', 'Yes', 'Local Tax', '10069', 'Yes', NULL, '[{\"id\":\"1\",\"tax\":\"CGST\",\"tax_rate\":\"1\"},{\"id\":\"1\",\"tax\":\"SGST\",\"tax_rate\":\"1\"},{\"id\":\"1\",\"tax\":\"IGST\",\"tax_rate\":\"1\"},{\"id\":\"1\",\"tax\":\"VAT\",\"tax_rate\":\"1\"}]', 'CGST:SGST:IGST:VAT:', 2, 3, '{\"field_1_0\":\"xxxxx\",\"field_1_1\":\"xxxx\",\"field_1_2\":\"xxxx\",\"field_2_0\":\"Doorsoft\",\"field_2_1\":\"xxxx\",\"field_2_2\":\"Door Soft\",\"field_2_3\":\"+880\",\"field_3_0\":\"\",\"field_3_1\":\"xxxx\",\"field_3_2\":\"xxxx\",\"field_4_0\":\"\",\"field_4_1\":\"\",\"field_4_2\":\"\"}', 'Gmail', 1, '{\"host_name\":\"smtp.gmail.com\",\"port_address\":\"587\",\"encryption\":\"tls\",\"user_name\":\"xxxxxx\",\"password\":\"xxxxx\",\"from_name\":\"Door Soft\",\"from_email\":\"no-reply@offpos.com\",\"api_key\":\"\"}', 'Disable', '01812391633', 'xxxxxxx', 'No', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{\"site_name\":\"Off POS | Retail POS and Stock Software\",\"site_footer\":\"Off POS | Retail POS and Stock Software\",\"site_title\":\"Door Soft\",\"site_link\":\"https:\\/\\/doorsoft.co\\/\",\"site_logo\":\"8f7f2ce59b378548cdd318885e63b8b6.png\",\"site_logo_dark\":\"1c89efb05f2bda6fb4e61365e3bb61dd.png\",\"site_favicon\":\"6fd15bfae8a4874f86610e0279ad9e15.ico\"}', 1, NULL, 0, 1, ',', ',', '2', '', '', 'No', 0, 'No', '{\"register_expense\":\"Expense\",\"register_purchase\":\"Purchase\",\"register_purchase_return\":\"Purchase Return\",\"register_supplier_payment\":\"Supplier Payment\",\"register_sale\":\"Sale\",\"register_sale_return\":\"Sale Return\",\"register_installment_down_payment\":\"Installment Down Payment\",\"register_installment_collection\":\"Installment Collection\",\"register_customer_due_receive\":\"Customer Due Receive\",\"register_servicing\":\"Servicing\"}', 0, 3, '{\"action_type_stripe\":\"Enable\",\"stripe_api_key\":\"xxxxx\",\"stripe_publishable_key\":\"xxxx\",\"action_type_paypal\":\"Enable\",\"paypal_user_name\":\"XXXXXXXXXX\",\"paypal_password\":\"XXXXXXXXXX\",\"paypal_signature\":\"XXXXXXXXXX\"}', 'enable', 40, 0.1, 'xxxxxx', 'xxxx', 'xxxx', 'Yes', '{\"title\":\"Start Your Journy With Us!\",\"short_description\":\"Empower your business with cutting-edge POS solutions. Transform your transactions into seamless experiences.\",\"login_page_img\":\"1724265576.png\"}', 'Regular', 'No', NULL, NULL, 1, 'Live');
+
+
+CREATE TABLE `tbl_contacts` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `email_phone` varchar(55) DEFAULT NULL,
+  `subject` varchar(255) DEFAULT NULL,
+  `message` varchar(300) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+CREATE TABLE `tbl_counters` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `outlet_id` varchar(11) DEFAULT NULL,
+  `printer_id` varchar(11) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_customers` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `nid` varchar(150) DEFAULT NULL,
+  `phone` varchar(30) DEFAULT NULL,
+  `email` varchar(55) DEFAULT NULL,
+  `password` varchar(255) DEFAULT NULL,
+  `address` varchar(150) DEFAULT NULL,
+  `shipping_address` varchar(300) DEFAULT NULL,
+  `billing_address` varchar(300) DEFAULT NULL,
+  `opening_balance` float DEFAULT NULL,
+  `opening_balance_type` varchar(11) NOT NULL DEFAULT 'Debit',
+  `credit_limit` float DEFAULT NULL,
+  `gst_number` varchar(25) DEFAULT NULL,
+  `group_id` int(11) DEFAULT NULL,
+  `date_of_birth` varchar(30) DEFAULT NULL,
+  `customer_type` varchar(15) NOT NULL DEFAULT 'default',
+  `permanent_address` varchar(150) DEFAULT NULL,
+  `work_address` varchar(150) DEFAULT NULL,
+  `customer_nid` varchar(150) DEFAULT NULL,
+  `g_name` varchar(55) DEFAULT NULL,
+  `g_mobile` varchar(30) DEFAULT NULL,
+  `g_nid` varchar(150) DEFAULT NULL,
+  `g_photo` varchar(150) DEFAULT NULL,
+  `g_pre_address` varchar(150) DEFAULT NULL,
+  `g_permanent_address` varchar(150) DEFAULT NULL,
+  `g_work_address` varchar(150) DEFAULT NULL,
+  `photo` varchar(150) DEFAULT NULL,
+  `date_of_anniversary` varchar(30) DEFAULT NULL,
+  `discount` varchar(11) DEFAULT '0',
+  `price_type` int(11) NOT NULL DEFAULT 1 COMMENT '1=Retail;2=Wholesale',
+  `same_or_diff_state` int(11) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT 0,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `tbl_customers` (`id`, `name`, `nid`, `phone`, `email`, `password`, `address`, `shipping_address`, `billing_address`, `opening_balance`, `opening_balance_type`, `credit_limit`, `gst_number`, `group_id`, `date_of_birth`, `customer_type`, `permanent_address`, `work_address`, `customer_nid`, `g_name`, `g_mobile`, `g_nid`, `g_photo`, `g_pre_address`, `g_permanent_address`, `g_work_address`, `photo`, `date_of_anniversary`, `discount`, `price_type`, `same_or_diff_state`, `added_date`, `user_id`, `company_id`, `del_status`) VALUES
+(1, 'Walk-in Customer', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 'Debit', 0, NULL, 0, NULL, 'default', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', 1, NULL, NULL, 1, 1, 'Live');
+
+
+CREATE TABLE `tbl_customer_due_receives` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `amount` float DEFAULT NULL,
+  `note` varchar(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT NULL,
+  `payment_method_id` int(11) NOT NULL DEFAULT 1,
+  `payment_method_type` varchar(100) DEFAULT NULL,
+  `account_type` varchar(55) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT 0,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) CHARACTER SET utf8 COLLATE utf8_unicode_ci DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_customer_groups` (
+  `id` int(11) NOT NULL,
+  `group_name` varchar(55) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_damages` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `total_loss` float DEFAULT NULL,
+  `note` varchar(255) DEFAULT NULL,
+  `employee_id` int(11) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_damage_details` (
+  `id` int(11) NOT NULL,
+  `date` varchar(55) DEFAULT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `damage_quantity` float DEFAULT NULL,
+  `last_purchase_price` float DEFAULT NULL,
+  `loss_amount` float DEFAULT NULL,
+  `total_amount` float DEFAULT NULL,
+  `damage_id` int(11) DEFAULT NULL,
+  `item_type` varchar(55) DEFAULT NULL,
+  `expiry_imei_serial` varchar(255) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_delivery_partners` (
+  `id` int(11) NOT NULL,
+  `partner_name` varchar(55) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_denominations` (
+  `id` int(11) NOT NULL,
+  `amount` int(11) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+INSERT INTO `tbl_denominations` (`id`, `amount`, `description`, `added_date`, `user_id`, `company_id`, `del_status`) VALUES
+(1, 700, '', '2024-12-09 20:17:58', 1, 1, 'Live');
+
+CREATE TABLE `tbl_deposits` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) CHARACTER SET latin1 COLLATE latin1_swedish_ci DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `type` varchar(11) CHARACTER SET latin1 COLLATE latin1_swedish_ci DEFAULT NULL,
+  `note` varchar(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci DEFAULT NULL,
+  `amount` float DEFAULT NULL,
+  `payment_method_id` int(11) NOT NULL DEFAULT 1,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) CHARACTER SET latin1 COLLATE latin1_swedish_ci DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+CREATE TABLE `tbl_ecommerce` (
+  `id` int(11) NOT NULL,
+  `default_language` varchar(25) DEFAULT NULL,
+  `available_language` varchar(255) DEFAULT NULL,
+  `order_advance` varchar(25) DEFAULT NULL,
+  `social_link` text DEFAULT NULL,
+  `otp_on_login` varchar(25) DEFAULT NULL,
+  `otp_on_signup` varchar(25) DEFAULT NULL,
+  `android_app_link` text DEFAULT NULL,
+  `smtp_email_setting` text DEFAULT NULL,
+  `sms_setting` text DEFAULT NULL,
+  `payment_getway_setting` text DEFAULT NULL,
+  `seo_meta_contetn` text DEFAULT NULL,
+  `promotional_content` varchar(300) DEFAULT NULL,
+  `preloader_content` text DEFAULT NULL,
+  `closable_notice` text DEFAULT NULL,
+  `website_whitelabel` text DEFAULT NULL,
+  `homepage_content_show_hide` text DEFAULT NULL,
+  `contact_information` text DEFAULT NULL,
+  `footer_description` varchar(255) DEFAULT NULL,
+  `company_id` int(11) NOT NULL DEFAULT 1,
+  `del_status` varchar(10) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+CREATE TABLE `tbl_expenses` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `amount` float DEFAULT NULL,
+  `category_id` int(11) DEFAULT NULL,
+  `payment_method_id` int(11) NOT NULL DEFAULT 1,
+  `note` varchar(255) DEFAULT NULL,
+  `employee_id` int(11) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_expense_items` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_faqs` (
+  `id` int(11) NOT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `description` varchar(500) DEFAULT NULL,
+  `status` varchar(11) NOT NULL DEFAULT 'Enable',
+  `added_date` varchar(25) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_fixed_asset_items` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+CREATE TABLE `tbl_fixed_asset_stocks` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `grand_total` float DEFAULT NULL,
+  `note` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_fixed_asset_stock_details` (
+  `id` int(11) NOT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `unit_price` float DEFAULT NULL,
+  `quantity_amount` float DEFAULT NULL,
+  `total` float DEFAULT NULL,
+  `asset_stocks_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_fixed_asset_stock_outs` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `grand_total` float DEFAULT NULL,
+  `note` varchar(300) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+CREATE TABLE `tbl_fixed_asset_stock_out_details` (
+  `id` int(11) NOT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `unit_price` float DEFAULT NULL,
+  `quantity_amount` float DEFAULT NULL,
+  `total` float DEFAULT NULL,
+  `asset_stock_out_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_flash_sales` (
+  `id` int(11) NOT NULL,
+  `flash_sale_title` varchar(100) DEFAULT NULL,
+  `start_date` varchar(25) DEFAULT NULL,
+  `end_date` varchar(25) DEFAULT NULL,
+  `status` varchar(10) DEFAULT 'Active',
+  `added_date` varchar(25) DEFAULT NULL,
+  `user_id` int(10) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_flash_sale_items` (
+  `id` int(11) NOT NULL,
+  `flash_sale_id` int(11) DEFAULT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `discount_price` varchar(11) DEFAULT NULL,
+  `stock_limit` int(11) NOT NULL DEFAULT 0,
+  `status` varchar(10) DEFAULT 'Active',
+  `added_date` varchar(25) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+CREATE TABLE `tbl_holds` (
+  `id` int(11) NOT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `employee_id` int(11) DEFAULT NULL,
+  `hold_no` varchar(55) NOT NULL DEFAULT '000000',
+  `total_items` int(11) DEFAULT NULL,
+  `sub_total` float DEFAULT NULL,
+  `paid_amount` float DEFAULT NULL,
+  `due_amount` float DEFAULT NULL,
+  `due_payment_date` varchar(30) DEFAULT NULL,
+  `disc` varchar(11) DEFAULT NULL,
+  `disc_actual` float DEFAULT NULL,
+  `vat` float DEFAULT NULL,
+  `total_payable` float DEFAULT NULL,
+  `payment_method_id` int(11) DEFAULT NULL,
+  `table_id` int(11) DEFAULT NULL,
+  `total_item_discount_amount` float DEFAULT NULL,
+  `sub_total_with_discount` float DEFAULT NULL,
+  `sub_total_discount_amount` float DEFAULT NULL,
+  `total_discount_amount` float DEFAULT NULL,
+  `delivery_charge` float DEFAULT NULL,
+  `sub_total_discount_value` varchar(11) NOT NULL,
+  `sub_total_discount_type` varchar(11) NOT NULL,
+  `token_no` varchar(255) DEFAULT NULL,
+  `sale_date` varchar(30) DEFAULT NULL,
+  `date_time` varchar(30) DEFAULT NULL,
+  `sale_time` varchar(30) NOT NULL,
+  `waiter_id` int(11) DEFAULT 0,
+  `order_status` tinyint(1) DEFAULT NULL COMMENT '1=new order, 2=cancelled order, 3=invoiced order',
+  `delivery_partner_id` varchar(55) DEFAULT NULL COMMENT '1-Sent,2-Returned,3-Cash Received',
+  `delivery_status` varchar(55) DEFAULT NULL COMMENT '1-Sent,2-Returned,3-Cash Received',
+  `sale_vat_objects` text DEFAULT NULL,
+  `order_type` tinyint(1) DEFAULT NULL COMMENT '1=dine in, 2 = take away, 3 = delivery',
+  `added_date` varchar(30) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_holds_details` (
+  `id` int(11) NOT NULL,
+  `food_menu_id` int(11) DEFAULT NULL,
+  `qty` int(11) DEFAULT NULL,
+  `menu_price_without_discount` float DEFAULT NULL,
+  `menu_price_with_discount` float DEFAULT NULL,
+  `menu_unit_price` float DEFAULT NULL,
+  `menu_vat_percentage` float DEFAULT NULL,
+  `menu_taxes` text DEFAULT NULL,
+  `menu_discount_value` varchar(11) DEFAULT NULL,
+  `discount_type` varchar(11) NOT NULL,
+  `menu_note` varchar(255) DEFAULT NULL,
+  `discount_amount` float DEFAULT NULL,
+  `holds_id` int(11) DEFAULT NULL,
+  `is_promo_item` varchar(15) DEFAULT NULL,
+  `promo_parent_id` int(11) DEFAULT NULL,
+  `promo_item_object` varchar(300) DEFAULT NULL,
+  `item_type` varchar(55) DEFAULT NULL,
+  `expiry_imei_serial` varchar(255) DEFAULT NULL,
+  `delivery_status` varchar(55) DEFAULT NULL COMMENT '1-Sent,2-Returned,3-Cash Received',
+  `added_date` varchar(30) DEFAULT NULL,
+  `item_seller_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+CREATE TABLE `tbl_hold_combo_items` (
+  `id` bigint(255) NOT NULL,
+  `sale_id` int(11) DEFAULT NULL,
+  `combo_sale_item_id` int(55) DEFAULT NULL,
+  `show_in_invoice` varchar(11) DEFAULT NULL,
+  `combo_item_id` int(55) DEFAULT NULL,
+  `combo_item_type` varchar(25) DEFAULT NULL,
+  `combo_item_qty` float DEFAULT NULL,
+  `combo_item_price` float DEFAULT NULL,
+  `combo_item_seller_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+CREATE TABLE `tbl_incomes` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `amount` float DEFAULT NULL,
+  `category_id` int(11) DEFAULT NULL,
+  `payment_method_id` int(11) DEFAULT 1,
+  `payment_method_type` varchar(100) DEFAULT NULL,
+  `account_type` varchar(55) DEFAULT NULL,
+  `note` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin DEFAULT NULL,
+  `employee_id` int(11) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_income_items` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) CHARACTER SET utf8 COLLATE utf8_bin DEFAULT NULL,
+  `description` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_installments` (
+  `id` int(11) NOT NULL,
+  `date` varchar(55) DEFAULT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `quantity` int(10) NOT NULL DEFAULT 1,
+  `item_type` varchar(55) DEFAULT NULL,
+  `expiry_imei_serial` varchar(255) DEFAULT NULL,
+  `price` float DEFAULT NULL,
+  `discount` varchar(11) DEFAULT NULL,
+  `shipping_other` float DEFAULT NULL,
+  `total` float DEFAULT NULL,
+  `down_payment` float DEFAULT NULL,
+  `remaining` float DEFAULT NULL,
+  `number_of_installment` int(11) DEFAULT NULL,
+  `percentage_of_interest` varchar(55) DEFAULT '0',
+  `installment_type` int(11) DEFAULT NULL,
+  `payment_method_id` int(11) NOT NULL DEFAULT 1,
+  `payment_method_type` varchar(100) DEFAULT NULL,
+  `account_type` varchar(55) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_installment_items` (
+  `id` int(11) NOT NULL,
+  `installment_id` int(11) DEFAULT NULL,
+  `amount_of_payment` float DEFAULT NULL,
+  `paid_amount` float DEFAULT NULL,
+  `payment_date` varchar(30) DEFAULT NULL,
+  `paid_date` varchar(30) DEFAULT NULL,
+  `paid_status` varchar(25) NOT NULL DEFAULT 'Unpaid',
+  `payment_method_id` int(11) DEFAULT NULL,
+  `payment_method_type` varchar(100) DEFAULT NULL,
+  `account_type` varchar(55) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `installmentNotification` varchar(11) NOT NULL DEFAULT '1',
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+CREATE TABLE `tbl_items` (
+  `id` int(11) NOT NULL,
+  `code` varchar(55) DEFAULT NULL,
+  `name` varchar(100) DEFAULT NULL,
+  `alternative_name` varchar(55) DEFAULT NULL,
+  `generic_name` varchar(55) DEFAULT NULL,
+  `type` varchar(30) DEFAULT NULL,
+  `expiry_date_maintain` varchar(10) DEFAULT 'No',
+  `category_id` int(11) DEFAULT NULL,
+  `rack_id` int(11) DEFAULT NULL,
+  `brand_id` int(11) DEFAULT NULL,
+  `supplier_id` int(11) DEFAULT NULL,
+  `alert_quantity` int(11) DEFAULT NULL,
+  `unit_type` int(11) DEFAULT NULL,
+  `purchase_unit_id` int(11) DEFAULT NULL,
+  `sale_unit_id` int(11) DEFAULT NULL,
+  `conversion_rate` int(11) DEFAULT 1,
+  `purchase_price` float DEFAULT NULL,
+  `last_three_purchase_avg` varchar(55) DEFAULT '0',
+  `last_purchase_price` varchar(55) DEFAULT NULL,
+  `sale_price` float DEFAULT NULL,
+  `profit_margin` varchar(11) DEFAULT NULL,
+  `whole_sale_price` float DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `warranty` int(11) DEFAULT 0,
+  `warranty_date` varchar(55) DEFAULT NULL,
+  `guarantee` int(11) DEFAULT 0,
+  `guarantee_date` varchar(55) DEFAULT NULL,
+  `photo` varchar(255) DEFAULT NULL,
+  `tax_information` text DEFAULT NULL,
+  `tax_string` text DEFAULT NULL,
+  `variation_details` text DEFAULT NULL,
+  `p_type` varchar(50) NOT NULL,
+  `enable_disable_status` varchar(10) NOT NULL DEFAULT 'Enable',
+  `parent_id` int(11) DEFAULT 0,
+  `loyalty_point` decimal(10,0) DEFAULT 0,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_item_categories`
+--
+
+CREATE TABLE `tbl_item_categories` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `sort_id` int(55) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) UNSIGNED DEFAULT NULL,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_item_images`
+--
+
+CREATE TABLE `tbl_item_images` (
+  `id` int(11) NOT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `image` varchar(55) DEFAULT NULL,
+  `status` varchar(10) NOT NULL DEFAULT 'Enable',
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(10) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_main_modules`
+--
+
+CREATE TABLE `tbl_main_modules` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Dumping data for table `tbl_main_modules`
+--
+
+INSERT INTO `tbl_main_modules` (`id`, `name`, `del_status`) VALUES
+(1, 'Common/Setting', 'Live'),
+(2, 'Outlet', 'Live'),
+(3, 'Dashboard', 'Live'),
+(4, 'Fixed Assets', 'Live'),
+(5, 'Item/Product', 'Live'),
+(6, 'Warranty/Servicing', 'Live'),
+(7, 'Salary/Payroll', 'Live'),
+(8, 'Installment Sales', 'Live'),
+(9, 'Purchase', 'Live'),
+(10, 'Transfer', 'Live'),
+(11, 'Promotion', 'Live'),
+(12, 'Sale', 'Live'),
+(13, 'Delivery Partner', 'Live'),
+(14, 'Stock', 'Live'),
+(15, 'Damage', 'Live'),
+(16, 'Expense', 'Live'),
+(17, 'Income', 'Live'),
+(18, 'Supplier Payment', 'Live'),
+(19, 'Customer Receive', 'Live'),
+(20, 'Sale Return', 'Live'),
+(21, 'Purchase Return', 'Live'),
+(22, 'Accounting', 'Live'),
+(23, 'Attendance', 'Live'),
+(24, 'Quotation', 'Live'),
+(25, 'Update Software', 'Live'),
+(26, 'Report', 'Live'),
+(27, 'Authentication', 'Live'),
+(28, 'Database Backup', 'Delete'),
+(29, 'Booking', 'Live');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_module_managements`
+--
+
+CREATE TABLE `tbl_module_managements` (
+  `id` int(11) NOT NULL,
+  `module_name` varchar(55) DEFAULT NULL,
+  `parent_id` int(11) DEFAULT NULL,
+  `is_hide` varchar(11) DEFAULT 'NO',
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `tbl_module_managements`
+--
+
+INSERT INTO `tbl_module_managements` (`id`, `module_name`, `parent_id`, `is_hide`, `del_status`) VALUES
+(1, 'Outlet Module', NULL, 'NO', 'Delete'),
+(2, 'Outlet', 1, 'NO', 'Delete'),
+(3, 'Sale Module', NULL, 'NO', 'Delete'),
+(4, 'Sale', 3, 'NO', 'Delete'),
+(5, 'Customer', 3, 'NO', 'Delete'),
+(6, 'Customer Group', 3, 'NO', 'Delete'),
+(7, 'Promotion', 3, 'NO', 'Delete'),
+(8, 'Delivery Partner', 3, 'NO', 'Delete'),
+(9, 'Item Module', NULL, 'NO', 'Delete'),
+(10, 'Item', 9, 'NO', 'Delete'),
+(11, 'Item Category', 9, 'NO', 'Delete'),
+(12, 'Rack', 9, 'NO', 'Delete'),
+(13, 'Unit', 9, 'NO', 'Delete'),
+(14, 'Variation Attribute', 9, 'NO', 'Delete'),
+(15, 'Brand', 9, 'NO', 'Delete'),
+(16, 'Dashboard Module', NULL, 'NO', 'Delete'),
+(17, 'Dashboard', 16, 'NO', 'Delete'),
+(18, 'Stock Module', NULL, 'NO', 'Delete'),
+(19, 'Stock', 18, 'NO', 'Delete'),
+(20, 'Purchase Module', NULL, 'NO', 'Delete'),
+(21, 'Purchase', 20, 'NO', 'Delete'),
+(22, 'Supplier', 20, 'NO', 'Delete'),
+(23, 'Customer Receive Module', NULL, 'NO', 'Delete'),
+(24, 'Customer Receive', 23, 'NO', 'Delete'),
+(25, 'Supplier Payment Module', NULL, 'NO', 'Delete'),
+(26, 'Supplier Payment', 25, 'NO', 'Delete'),
+(27, 'Account Module', NULL, 'NO', 'Delete'),
+(28, 'Account', 27, 'NO', 'Delete'),
+(29, 'Diposit', 27, 'NO', 'Delete'),
+(30, 'Balance Sheet', 27, 'NO', 'Delete'),
+(31, 'Balance Sheet', 27, 'NO', 'Delete'),
+(32, 'Trial Balance', 27, 'NO', 'Delete'),
+(33, 'Balance Statement', 27, 'NO', 'Delete'),
+(34, 'Attendance Module', NULL, 'NO', 'Delete'),
+(35, 'Attendance', 34, 'NO', 'Delete'),
+(36, 'Expense Module', NULL, 'NO', 'Delete'),
+(37, 'Expense', 36, 'NO', 'Delete'),
+(38, 'Expense Category', 36, 'NO', 'Delete'),
+(39, 'Income Module', NULL, 'NO', 'Delete'),
+(40, 'Income', 39, 'NO', 'Delete'),
+(41, 'Income Category', 39, 'NO', 'Delete'),
+(42, 'Sale Return Module', NULL, 'NO', 'Delete'),
+(43, 'Sale Return', 42, 'NO', 'Delete'),
+(44, 'Purchase Return Module', NULL, 'NO', 'Delete'),
+(45, 'Purchase Return', 44, 'NO', 'Delete'),
+(46, 'Installment Module', NULL, 'NO', 'Live'),
+(47, 'Installment Customer', 46, 'NO', 'Live'),
+(48, 'Installment Sale', 46, 'NO', 'Live'),
+(49, 'Warranty Servicing Module', NULL, 'NO', 'Live'),
+(50, 'Servicing', 49, 'NO', 'Live'),
+(51, 'Warranty', 49, 'NO', 'Live'),
+(52, 'Salary Module', NULL, 'NO', 'Delete'),
+(53, 'Salary', 52, 'NO', 'Delete'),
+(54, 'Fixed Assets Module', NULL, 'NO', 'Live'),
+(55, 'Fixed Item', 54, 'NO', 'Live'),
+(56, 'Stock In', 54, 'NO', 'Live'),
+(57, 'Stock Out', 54, 'NO', 'Live'),
+(58, 'Quatation Module', NULL, 'NO', 'Live'),
+(59, 'Quatation', 58, 'NO', 'Live'),
+(60, 'Transfer Module', NULL, 'NO', 'Live'),
+(61, 'Transfer', 60, 'NO', 'Live'),
+(62, 'Damage Module', NULL, 'NO', 'Live'),
+(63, 'Damage', 62, 'NO', 'Live'),
+(64, 'Update Software Module', NULL, 'NO', 'Delete'),
+(65, 'Update Software', 64, 'NO', 'Delete'),
+(66, 'Uninstall Licence Module', NULL, 'NO', 'Delete'),
+(67, 'Uninstall Licence', 66, 'NO', 'Delete'),
+(68, 'Report Module', NULL, 'NO', 'Delete'),
+(69, 'Register Report', 68, 'NO', 'Delete'),
+(70, 'Z Report', 68, 'NO', 'Delete'),
+(71, 'Daily Summary Report', 68, 'NO', 'Delete'),
+(72, 'Sale Report', 68, 'NO', 'Delete'),
+(73, 'Service Sale Report', 68, 'NO', 'Delete'),
+(74, 'Combo Service Report', 68, 'NO', 'Delete'),
+(75, 'Stock Report', 68, 'NO', 'Delete'),
+(76, 'Employee Sale Report', 68, 'NO', 'Delete'),
+(77, 'Customer Receive Report', 68, 'NO', 'Delete'),
+(78, 'Attandance Report', 68, 'NO', 'Delete'),
+(79, 'Product Profit Report', 68, 'NO', 'Delete'),
+(80, 'Supplier Ledger Report', 68, 'NO', 'Delete'),
+(81, 'Supplier Balance Report', 68, 'NO', 'Delete'),
+(82, 'Customer Ledger Report', 68, 'NO', 'Delete'),
+(83, 'Customer Balance Report', 68, 'NO', 'Delete'),
+(84, 'Product Sale Report', 68, 'NO', 'Delete'),
+(85, 'Tax Report', 68, 'NO', 'Delete'),
+(86, 'Detailed Sale Report', 68, 'NO', 'Delete'),
+(87, 'Low Stock Report', 68, 'NO', 'Delete'),
+(88, 'Profit Loss Report', 68, 'NO', 'Delete'),
+(89, 'Purchase Report', 68, 'NO', 'Delete'),
+(90, 'Product Purchase Report', 68, 'NO', 'Delete'),
+(91, 'Expense Report', 68, 'NO', 'Delete'),
+(92, 'Income Report', 68, 'NO', 'Delete'),
+(93, 'Salary Report', 68, 'NO', 'Delete'),
+(94, 'Purchase Return Report', 68, 'NO', 'Delete'),
+(95, 'Sale Return Report', 68, 'NO', 'Delete'),
+(96, 'Damage Report', 68, 'NO', 'Delete'),
+(97, 'Installment Report', 68, 'NO', 'Delete'),
+(98, 'Item Tracing Report', 68, 'NO', 'Delete'),
+(99, 'Price History Report', 68, 'NO', 'Delete'),
+(100, 'Cash Flow Report', 68, 'NO', 'Delete'),
+(101, 'Available Loyalty Point Report', 68, 'NO', 'Delete'),
+(102, 'Usages Loyalty Point Report', 68, 'NO', 'Delete'),
+(103, 'Servicing Report', 68, 'NO', 'Delete'),
+(104, 'Installment Due Report', 68, 'NO', 'Delete'),
+(105, 'Setting Module', NULL, 'NO', 'Delete'),
+(106, 'Setting', 105, 'NO', 'Delete'),
+(107, 'Denomination', 105, 'NO', 'Delete'),
+(108, 'Counter', 105, 'NO', 'Delete'),
+(109, 'Tax Setting', 105, 'NO', 'Delete'),
+(110, 'Email Setting', 105, 'NO', 'Delete'),
+(111, 'SMS Setting', 105, 'NO', 'Delete'),
+(112, 'Printer Setup', 105, 'NO', 'Delete'),
+(113, 'Payment Getway', 105, 'NO', 'Delete'),
+(114, 'Multiple Currency', 105, 'NO', 'Delete'),
+(115, 'Import Dummy Data', 105, 'NO', 'Delete'),
+(116, 'Delete Dummy Data', 105, 'NO', 'Delete'),
+(117, 'Wipe Transactional Data', 105, 'NO', 'Delete'),
+(118, 'Wipe All Data', 105, 'NO', 'Delete'),
+(119, 'Whatsapp Setting', 105, 'NO', 'Delete'),
+(120, 'White Label', 105, 'NO', 'Delete'),
+(121, 'Login Page', 105, 'NO', 'Delete'),
+(122, 'Authentication Module', NULL, 'NO', 'Delete'),
+(123, 'Role Management', 122, 'NO', 'Delete'),
+(124, 'Employee Management', 122, 'NO', 'Delete'),
+(125, 'Booking Module', NULL, 'NO', 'Delete'),
+(126, 'Booking', 125, 'NO', 'Delete');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_multiple_currencies`
+--
+
+CREATE TABLE `tbl_multiple_currencies` (
+  `id` int(11) NOT NULL,
+  `currency` varchar(11) DEFAULT NULL,
+  `conversion_rate` float DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(1) DEFAULT NULL,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_newsletters`
+--
+
+CREATE TABLE `tbl_newsletters` (
+  `id` int(11) NOT NULL,
+  `newsletter_email` varchar(55) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_notifications`
+--
+
+CREATE TABLE `tbl_notifications` (
+  `id` int(11) NOT NULL,
+  `notifications_details` varchar(300) DEFAULT NULL,
+  `visible_status` int(11) DEFAULT 1,
+  `read_status` int(11) NOT NULL DEFAULT 0,
+  `installment_id` int(11) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_outlets`
+--
+
+CREATE TABLE `tbl_outlets` (
+  `id` int(11) NOT NULL,
+  `outlet_name` varchar(55) DEFAULT NULL,
+  `outlet_code` varchar(55) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `phone` varchar(30) DEFAULT NULL,
+  `email` varchar(55) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) NOT NULL,
+  `active_status` varchar(25) DEFAULT 'active',
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_payment_histories`
+--
+
+CREATE TABLE `tbl_payment_histories` (
+  `id` int(11) NOT NULL,
+  `payment_type` varchar(20) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `payment_date` varchar(20) DEFAULT NULL,
+  `amount` float DEFAULT NULL,
+  `trans_id` varchar(100) DEFAULT NULL,
+  `json_details` text DEFAULT NULL,
+  `del_status` varchar(10) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_payment_methods`
+--
+
+CREATE TABLE `tbl_payment_methods` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `account_type` varchar(55) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `current_balance` decimal(15,2) DEFAULT NULL,
+  `status` varchar(55) NOT NULL DEFAULT 'Enable' COMMENT 'Enable, Disable',
+  `is_deletable` varchar(25) NOT NULL DEFAULT 'Yes',
+  `sort_id` int(11) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `personalinformation` text DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Dumping data for table `tbl_payment_methods`
+--
+
+INSERT INTO `tbl_payment_methods` (`id`, `name`, `account_type`, `description`, `current_balance`, `status`, `is_deletable`, `sort_id`, `added_date`, `personalinformation`, `user_id`, `company_id`, `del_status`) VALUES
+(1, 'Cash', 'Cash', '', 0.00, 'Enable', 'No', 1, '2023-07-30 21:22:42', NULL, 1, 1, 'Live'),
+(2, 'Bank', 'Bank_Account', '', 0.00, 'Enable', 'No', 2, '2023-07-30 21:22:42', NULL, 1, 1, 'Live'),
+(3, 'Paypal', 'Paypal', '', 0.00, 'Enable', 'No', 3, '2024-03-09 14:25:04', NULL, 1, 1, 'Live'),
+(4, 'Stripe', 'Stripe', '', 0.00, 'Enable', 'No', 4, '2024-03-09 14:25:33', NULL, 1, 1, 'Live'),
+(5, 'Loyalty Point', 'Loyalty Point', '', 0.00, 'Enable', 'No', 5, '2024-03-15 19:20:19', NULL, 1, 1, 'Live');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_plugins`
+--
+
+CREATE TABLE `tbl_plugins` (
+  `id` int(11) NOT NULL,
+  `name` varchar(250) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `details` varchar(250) NOT NULL,
+  `bestoro` varchar(100) NOT NULL,
+  `active_status` varchar(10) NOT NULL DEFAULT 'Active',
+  `installation_date` varchar(20) DEFAULT NULL,
+  `version` varchar(20) NOT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(10) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `tbl_plugins`
+--
+
+INSERT INTO `tbl_plugins` (`id`, `name`, `product_id`, `details`, `bestoro`, `active_status`, `installation_date`, `version`, `company_id`, `del_status`) VALUES
+(1, 'Saas', 23033741, 'Off POS | Retail POS and Stock Software SaaS Module', 'fTzfWnSWR', 'Active', '2021-03-22', '1.1', 1, 'Live');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_pricing_plans`
+--
+
+CREATE TABLE `tbl_pricing_plans` (
+  `id` int(11) NOT NULL,
+  `plan_name` varchar(100) DEFAULT NULL,
+  `free_trial_status` varchar(11) DEFAULT NULL,
+  `payment_type` text DEFAULT NULL,
+  `link_for_paypal` text DEFAULT NULL,
+  `link_for_stripe` text DEFAULT NULL,
+  `plan_cost` float DEFAULT NULL,
+  `number_of_maximum_users` varchar(100) DEFAULT NULL,
+  `number_of_maximum_outlets` varchar(100) DEFAULT NULL,
+  `number_of_maximum_invoices` varchar(100) DEFAULT NULL,
+  `trail_days` varchar(100) DEFAULT NULL,
+  `is_recommended` varchar(10) DEFAULT 'No',
+  `description` varchar(250) DEFAULT NULL,
+  `price_interval` varchar(11) DEFAULT 'monthly',
+  `del_status` varchar(10) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `tbl_pricing_plans`
+--
+
+INSERT INTO `tbl_pricing_plans` (`id`, `plan_name`, `free_trial_status`, `payment_type`, `link_for_paypal`, `link_for_stripe`, `plan_cost`, `number_of_maximum_users`, `number_of_maximum_outlets`, `number_of_maximum_invoices`, `trail_days`, `is_recommended`, `description`, `price_interval`, `del_status`) VALUES
+(1, 'Paid Plan Check', 'Paid', 'One Time', '', '', 7, '7', '7', '700', '365', 'No', '', 'Yearly', 'Live'),
+(2, 'Free Pricing Plan', 'Free', '', '', '', 0, '15', '15', '1500', '7', 'No', '', 'Monthly', 'Live'),
+(3, '3 Days Trial', 'Paid', 'One Time', '', '', 1, '5', '2', '100', '3', 'No', '', 'Custom', 'Live');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_printers`
+--
+
+CREATE TABLE `tbl_printers` (
+  `id` int(11) NOT NULL,
+  `path` varchar(300) DEFAULT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `fiscal_printer_status` varchar(11) DEFAULT 'OFF',
+  `type` varchar(100) DEFAULT NULL,
+  `profile_` varchar(100) DEFAULT NULL,
+  `characters_per_line` int(11) DEFAULT NULL,
+  `printer_ip_address` varchar(55) DEFAULT NULL,
+  `printer_port` varchar(55) DEFAULT NULL,
+  `print_format_invoice` varchar(25) DEFAULT NULL,
+  `print_format` varchar(25) DEFAULT NULL,
+  `qr_code_type` varchar(55) DEFAULT NULL,
+  `invoice_print` varchar(55) DEFAULT NULL,
+  `print_server_url_invoice` varchar(255) DEFAULT NULL,
+  `inv_qr_code_status` varchar(25) DEFAULT NULL,
+  `open_cash_drawer_when_printing_invoice` varchar(25) DEFAULT 'OFF',
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_product_ratings`
+--
+
+CREATE TABLE `tbl_product_ratings` (
+  `id` int(11) NOT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `rating` decimal(2,1) DEFAULT NULL,
+  `review` text DEFAULT NULL,
+  `created_at` varchar(25) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_promotions`
+--
+
+CREATE TABLE `tbl_promotions` (
+  `id` int(11) NOT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `start_date` varchar(55) DEFAULT NULL,
+  `end_date` varchar(55) DEFAULT NULL,
+  `type` int(11) DEFAULT NULL,
+  `food_menu_id` varchar(11) DEFAULT NULL,
+  `qty` float DEFAULT NULL,
+  `get_food_menu_id` varchar(11) DEFAULT NULL,
+  `get_qty` float DEFAULT NULL,
+  `discount` varchar(11) DEFAULT NULL,
+  `coupon_code` varchar(4) DEFAULT NULL,
+  `status` int(11) DEFAULT 1,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_purchase`
+--
+
+CREATE TABLE `tbl_purchase` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `invoice_no` varchar(55) DEFAULT NULL,
+  `supplier_id` int(11) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `other` float DEFAULT NULL,
+  `grand_total` float DEFAULT NULL,
+  `paid` float DEFAULT NULL,
+  `due_amount` float DEFAULT NULL,
+  `note` varchar(255) DEFAULT NULL,
+  `discount` varchar(11) DEFAULT NULL,
+  `attachment` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_purchase_details`
+--
+
+CREATE TABLE `tbl_purchase_details` (
+  `id` int(11) NOT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `item_type` varchar(55) DEFAULT NULL,
+  `expiry_imei_serial` varchar(255) DEFAULT NULL,
+  `unit_price` float DEFAULT NULL,
+  `divided_price` float DEFAULT NULL,
+  `quantity_amount` float DEFAULT NULL,
+  `total` float DEFAULT NULL,
+  `purchase_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_purchase_payments`
+--
+
+CREATE TABLE `tbl_purchase_payments` (
+  `id` int(11) NOT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `purchase_id` int(11) DEFAULT NULL,
+  `payment_id` int(11) DEFAULT NULL,
+  `amount` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_purchase_return`
+--
+
+CREATE TABLE `tbl_purchase_return` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `pur_ref_no` varchar(55) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `purchase_date` varchar(55) DEFAULT NULL,
+  `supplier_id` int(11) DEFAULT NULL,
+  `return_status` varchar(100) DEFAULT NULL,
+  `total_return_amount` float DEFAULT NULL,
+  `payment_method_id` int(11) NOT NULL DEFAULT 1,
+  `payment_method_type` varchar(100) DEFAULT NULL,
+  `account_type` varchar(55) DEFAULT NULL,
+  `note` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_purchase_return_details`
+--
+
+CREATE TABLE `tbl_purchase_return_details` (
+  `id` int(11) NOT NULL,
+  `pur_return_id` int(11) DEFAULT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `item_type` varchar(55) DEFAULT NULL,
+  `expiry_imei_serial` varchar(255) DEFAULT NULL,
+  `expiry_imei_serial_in` varchar(55) DEFAULT NULL,
+  `return_note` varchar(255) DEFAULT NULL,
+  `return_quantity_amount` varchar(11) DEFAULT NULL,
+  `unit_price` float DEFAULT NULL,
+  `total` float DEFAULT NULL,
+  `return_status` varchar(100) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_quotations`
+--
+
+CREATE TABLE `tbl_quotations` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `other` float DEFAULT NULL,
+  `subtotal` float DEFAULT NULL,
+  `grand_total` float DEFAULT NULL,
+  `discount` varchar(11) DEFAULT NULL,
+  `note` varchar(300) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_quotation_details`
+--
+
+CREATE TABLE `tbl_quotation_details` (
+  `id` int(11) NOT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `item_type` varchar(55) DEFAULT NULL,
+  `expiry_imei_serial` varchar(255) DEFAULT NULL,
+  `unit_price` float DEFAULT NULL,
+  `quantity_amount` float DEFAULT NULL,
+  `total` float DEFAULT NULL,
+  `quotation_id` int(11) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_racks`
+--
+
+CREATE TABLE `tbl_racks` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) UNSIGNED DEFAULT NULL,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_register`
+--
+
+CREATE TABLE `tbl_register` (
+  `id` int(11) NOT NULL,
+  `opening_balance` float DEFAULT NULL,
+  `opening_details` text DEFAULT NULL,
+  `closing_balance` float DEFAULT NULL,
+  `opening_balance_date_time` varchar(55) DEFAULT NULL,
+  `closing_balance_date_time` varchar(55) DEFAULT NULL,
+  `sale_paid_amount` float DEFAULT NULL,
+  `refund_amount` float DEFAULT NULL,
+  `customer_due_receive` float DEFAULT NULL,
+  `payment_methods_sale` text NOT NULL,
+  `register_status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '1=open,2=closed',
+  `others_currency` text DEFAULT NULL,
+  `total_purchase` float DEFAULT NULL,
+  `total_downpayment` float DEFAULT NULL,
+  `total_installmentcollection` float DEFAULT NULL,
+  `total_servicing` float DEFAULT NULL,
+  `total_purchase_return` float DEFAULT NULL,
+  `total_due_payment` float DEFAULT NULL,
+  `total_expense` float DEFAULT NULL,
+  `counter_id` int(11) DEFAULT NULL,
+  `added_date` varchar(30) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_roles`
+--
+
+CREATE TABLE `tbl_roles` (
+  `id` int(11) NOT NULL,
+  `role_name` varchar(55) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `tbl_roles`
+--
+
+INSERT INTO `tbl_roles` (`id`, `role_name`, `added_date`, `user_id`, `company_id`, `del_status`) VALUES
+(1, 'Admin', '2024-04-26 12:36:07', 1, 1, 'Live'),
+(2, 'Manager', '2024-04-26 12:36:21', 1, 1, 'Live'),
+(3, 'Cashier', '2024-04-26 12:37:06', 1, 1, 'Live'),
+(4, 'General User', '2024-05-02 16:47:39', 1, 1, 'Live');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_role_access`
+--
+
+CREATE TABLE `tbl_role_access` (
+  `id` int(11) NOT NULL,
+  `role_id` int(11) DEFAULT NULL,
+  `access_parent_id` int(11) DEFAULT NULL,
+  `access_child_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `tbl_role_access`
+--
+
+INSERT INTO `tbl_role_access` (`id`, `role_id`, `access_parent_id`, `access_child_id`, `del_status`) VALUES
+(1, 1, 320, 324, 'Live'),
+(2, 1, 320, 321, 'Live'),
+(3, 1, 320, 323, 'Live'),
+(4, 1, 320, 322, 'Live'),
+(5, 1, 311, 312, 'Live'),
+(6, 1, 311, 314, 'Live'),
+(7, 1, 311, 313, 'Live'),
+(8, 1, 311, 315, 'Live'),
+(9, 1, 327, 328, 'Live'),
+(10, 1, 329, 330, 'Live'),
+(11, 1, 331, 332, 'Live'),
+(12, 1, 333, 334, 'Live'),
+(13, 1, 335, 336, 'Live'),
+(14, 1, 340, 341, 'Live'),
+(15, 1, 340, 343, 'Live'),
+(16, 1, 340, 342, 'Live'),
+(17, 1, 340, 344, 'Live'),
+(18, 1, 325, 326, 'Live'),
+(19, 1, 1, 2, 'Live'),
+(20, 1, 21, 22, 'Live'),
+(21, 1, 19, 20, 'Live'),
+(22, 1, 14, 15, 'Live'),
+(23, 1, 14, 17, 'Live'),
+(24, 1, 14, 16, 'Live'),
+(25, 1, 14, 18, 'Live'),
+(26, 1, 12, 13, 'Live'),
+(27, 1, 10, 11, 'Live'),
+(28, 1, 8, 9, 'Live'),
+(29, 1, 3, 4, 'Live'),
+(30, 1, 3, 6, 'Live'),
+(31, 1, 3, 5, 'Live'),
+(32, 1, 3, 7, 'Live'),
+(33, 1, 23, 24, 'Live'),
+(34, 1, 25, 26, 'Live'),
+(35, 1, 25, 28, 'Live'),
+(36, 1, 25, 27, 'Live'),
+(37, 1, 25, 29, 'Live'),
+(38, 1, 30, 31, 'Live'),
+(39, 1, 47, 48, 'Live'),
+(40, 1, 42, 43, 'Live'),
+(41, 1, 42, 45, 'Live'),
+(42, 1, 42, 44, 'Live'),
+(43, 1, 42, 46, 'Live'),
+(44, 1, 37, 38, 'Live'),
+(45, 1, 37, 40, 'Live'),
+(46, 1, 37, 39, 'Live'),
+(47, 1, 37, 41, 'Live'),
+(48, 1, 32, 33, 'Live'),
+(49, 1, 32, 35, 'Live'),
+(50, 1, 32, 34, 'Live'),
+(51, 1, 32, 36, 'Live'),
+(52, 1, 49, 50, 'Live'),
+(53, 1, 49, 57, 'Live'),
+(54, 1, 49, 55, 'Live'),
+(55, 1, 49, 56, 'Live'),
+(56, 1, 49, 53, 'Live'),
+(57, 1, 49, 51, 'Live'),
+(58, 1, 49, 349, 'Live'),
+(59, 1, 49, 54, 'Live'),
+(60, 1, 49, 58, 'Live'),
+(61, 1, 49, 59, 'Live'),
+(62, 1, 49, 52, 'Live'),
+(63, 1, 60, 61, 'Live'),
+(64, 1, 60, 63, 'Live'),
+(65, 1, 60, 62, 'Live'),
+(66, 1, 60, 64, 'Live'),
+(67, 1, 304, 305, 'Live'),
+(68, 1, 304, 307, 'Live'),
+(69, 1, 304, 306, 'Live'),
+(70, 1, 304, 308, 'Live'),
+(71, 1, 65, 66, 'Live'),
+(72, 1, 65, 68, 'Live'),
+(73, 1, 65, 67, 'Live'),
+(74, 1, 65, 69, 'Live'),
+(75, 1, 302, 303, 'Live'),
+(76, 1, 297, 298, 'Live'),
+(77, 1, 297, 300, 'Live'),
+(78, 1, 297, 299, 'Live'),
+(79, 1, 297, 301, 'Live'),
+(80, 1, 70, 71, 'Live'),
+(81, 1, 70, 73, 'Live'),
+(82, 1, 70, 72, 'Live'),
+(83, 1, 70, 74, 'Live'),
+(84, 1, 85, 86, 'Live'),
+(85, 1, 80, 81, 'Live'),
+(86, 1, 80, 83, 'Live'),
+(87, 1, 80, 82, 'Live'),
+(88, 1, 80, 84, 'Live'),
+(89, 1, 75, 76, 'Live'),
+(90, 1, 75, 78, 'Live'),
+(91, 1, 75, 77, 'Live'),
+(92, 1, 75, 79, 'Live'),
+(93, 1, 75, 310, 'Live'),
+(94, 1, 75, 309, 'Live'),
+(95, 1, 87, 88, 'Live'),
+(96, 1, 87, 90, 'Live'),
+(97, 1, 87, 89, 'Live'),
+(98, 1, 87, 91, 'Live'),
+(99, 1, 87, 92, 'Live'),
+(100, 1, 93, 94, 'Live'),
+(101, 1, 93, 97, 'Live'),
+(102, 1, 93, 95, 'Live'),
+(103, 1, 93, 98, 'Live'),
+(104, 1, 93, 99, 'Live'),
+(105, 1, 93, 96, 'Live'),
+(106, 1, 100, 101, 'Live'),
+(107, 1, 100, 104, 'Live'),
+(108, 1, 100, 108, 'Live'),
+(109, 1, 100, 102, 'Live'),
+(110, 1, 100, 107, 'Live'),
+(111, 1, 100, 105, 'Live'),
+(112, 1, 100, 106, 'Live'),
+(113, 1, 100, 103, 'Live'),
+(114, 1, 125, 126, 'Live'),
+(115, 1, 125, 132, 'Live'),
+(116, 1, 125, 129, 'Live'),
+(117, 1, 125, 127, 'Live'),
+(118, 1, 125, 130, 'Live'),
+(119, 1, 125, 131, 'Live'),
+(120, 1, 125, 128, 'Live'),
+(121, 1, 117, 118, 'Live'),
+(122, 1, 117, 124, 'Live'),
+(123, 1, 117, 123, 'Live'),
+(124, 1, 117, 121, 'Live'),
+(125, 1, 117, 119, 'Live'),
+(126, 1, 117, 122, 'Live'),
+(127, 1, 117, 120, 'Live'),
+(128, 1, 109, 110, 'Live'),
+(129, 1, 109, 113, 'Live'),
+(130, 1, 109, 111, 'Live'),
+(131, 1, 109, 114, 'Live'),
+(132, 1, 109, 116, 'Live'),
+(133, 1, 109, 115, 'Live'),
+(134, 1, 109, 112, 'Live'),
+(135, 1, 154, 155, 'Live'),
+(136, 1, 154, 157, 'Live'),
+(137, 1, 154, 156, 'Live'),
+(138, 1, 154, 158, 'Live'),
+(139, 1, 147, 148, 'Live'),
+(140, 1, 147, 153, 'Live'),
+(141, 1, 147, 151, 'Live'),
+(142, 1, 147, 149, 'Live'),
+(143, 1, 147, 152, 'Live'),
+(144, 1, 147, 150, 'Live'),
+(145, 1, 138, 140, 'Live'),
+(146, 1, 138, 142, 'Live'),
+(147, 1, 138, 146, 'Live'),
+(148, 1, 138, 141, 'Live'),
+(149, 1, 138, 143, 'Live'),
+(150, 1, 138, 139, 'Live'),
+(151, 1, 138, 145, 'Live'),
+(152, 1, 138, 144, 'Live'),
+(153, 1, 138, 346, 'Live'),
+(154, 1, 133, 134, 'Live'),
+(155, 1, 133, 136, 'Live'),
+(156, 1, 133, 135, 'Live'),
+(157, 1, 133, 137, 'Live'),
+(158, 1, 159, 160, 'Live'),
+(159, 1, 159, 162, 'Live'),
+(160, 1, 159, 161, 'Live'),
+(161, 1, 159, 163, 'Live'),
+(162, 1, 164, 165, 'Live'),
+(163, 1, 166, 167, 'Live'),
+(164, 1, 166, 170, 'Live'),
+(165, 1, 166, 168, 'Live'),
+(166, 1, 166, 171, 'Live'),
+(167, 1, 166, 169, 'Live'),
+(168, 1, 172, 173, 'Live'),
+(169, 1, 172, 175, 'Live'),
+(170, 1, 172, 174, 'Live'),
+(171, 1, 172, 176, 'Live'),
+(172, 1, 177, 178, 'Live'),
+(173, 1, 177, 180, 'Live'),
+(174, 1, 177, 179, 'Live'),
+(175, 1, 177, 181, 'Live'),
+(176, 1, 187, 188, 'Live'),
+(177, 1, 187, 190, 'Live'),
+(178, 1, 187, 189, 'Live'),
+(179, 1, 187, 191, 'Live'),
+(180, 1, 182, 183, 'Live'),
+(181, 1, 182, 185, 'Live'),
+(182, 1, 182, 184, 'Live'),
+(183, 1, 182, 186, 'Live'),
+(184, 1, 192, 193, 'Live'),
+(185, 1, 192, 195, 'Live'),
+(186, 1, 192, 194, 'Live'),
+(187, 1, 192, 196, 'Live'),
+(188, 1, 192, 197, 'Live'),
+(189, 1, 198, 199, 'Live'),
+(190, 1, 198, 201, 'Live'),
+(191, 1, 198, 200, 'Live'),
+(192, 1, 198, 202, 'Live'),
+(193, 1, 198, 203, 'Live'),
+(194, 1, 204, 205, 'Live'),
+(195, 1, 204, 208, 'Live'),
+(196, 1, 204, 206, 'Live'),
+(197, 1, 204, 209, 'Live'),
+(198, 1, 204, 210, 'Live'),
+(199, 1, 204, 207, 'Live'),
+(200, 1, 211, 212, 'Live'),
+(201, 1, 211, 215, 'Live'),
+(202, 1, 211, 213, 'Live'),
+(203, 1, 211, 216, 'Live'),
+(204, 1, 211, 217, 'Live'),
+(205, 1, 211, 214, 'Live'),
+(206, 1, 230, 231, 'Live'),
+(207, 1, 218, 219, 'Live'),
+(208, 1, 218, 221, 'Live'),
+(209, 1, 218, 220, 'Live'),
+(210, 1, 218, 222, 'Live'),
+(211, 1, 232, 233, 'Live'),
+(212, 1, 228, 229, 'Live'),
+(213, 1, 223, 224, 'Live'),
+(214, 1, 223, 226, 'Live'),
+(215, 1, 223, 225, 'Live'),
+(216, 1, 223, 227, 'Live'),
+(217, 1, 234, 235, 'Live'),
+(218, 1, 234, 237, 'Live'),
+(219, 1, 234, 236, 'Live'),
+(220, 1, 234, 238, 'Live'),
+(221, 1, 239, 240, 'Live'),
+(222, 1, 239, 245, 'Live'),
+(223, 1, 239, 243, 'Live'),
+(224, 1, 239, 241, 'Live'),
+(225, 1, 239, 244, 'Live'),
+(226, 1, 239, 246, 'Live'),
+(227, 1, 239, 242, 'Live'),
+(228, 1, 318, 319, 'Live'),
+(229, 1, 247, 248, 'Live'),
+(230, 1, 249, 262, 'Live'),
+(231, 1, 249, 338, 'Live'),
+(232, 1, 249, 281, 'Live'),
+(233, 1, 249, 345, 'Live'),
+(234, 1, 249, 265, 'Live'),
+(235, 1, 249, 266, 'Live'),
+(236, 1, 249, 251, 'Live'),
+(237, 1, 249, 252, 'Live'),
+(238, 1, 249, 274, 'Live'),
+(239, 1, 249, 257, 'Live'),
+(240, 1, 249, 255, 'Live'),
+(241, 1, 249, 269, 'Live'),
+(242, 1, 249, 270, 'Live'),
+(243, 1, 249, 276, 'Live'),
+(244, 1, 249, 275, 'Live'),
+(245, 1, 249, 279, 'Live'),
+(246, 1, 249, 259, 'Live'),
+(247, 1, 249, 280, 'Live'),
+(248, 1, 249, 261, 'Live'),
+(249, 1, 249, 268, 'Live'),
+(250, 1, 249, 256, 'Live'),
+(251, 1, 249, 260, 'Live'),
+(252, 1, 249, 267, 'Live'),
+(253, 1, 249, 272, 'Live'),
+(254, 1, 249, 250, 'Live'),
+(255, 1, 249, 271, 'Live'),
+(256, 1, 249, 253, 'Live'),
+(257, 1, 249, 273, 'Live'),
+(258, 1, 249, 254, 'Live'),
+(259, 1, 249, 278, 'Live'),
+(260, 1, 249, 258, 'Live'),
+(261, 1, 249, 264, 'Live'),
+(262, 1, 249, 263, 'Live'),
+(263, 1, 249, 277, 'Live'),
+(264, 1, 249, 339, 'Live'),
+(265, 1, 249, 316, 'Live'),
+(266, 1, 287, 295, 'Live'),
+(267, 1, 287, 288, 'Live'),
+(268, 1, 287, 293, 'Live'),
+(269, 1, 287, 292, 'Live'),
+(270, 1, 287, 296, 'Live'),
+(271, 1, 287, 290, 'Live'),
+(272, 1, 287, 317, 'Live'),
+(273, 1, 287, 289, 'Live'),
+(274, 1, 287, 291, 'Live'),
+(275, 1, 287, 337, 'Live'),
+(276, 1, 287, 294, 'Live'),
+(277, 1, 282, 283, 'Live'),
+(278, 1, 282, 285, 'Live'),
+(279, 1, 282, 284, 'Live'),
+(280, 1, 282, 286, 'Live'),
+(281, 1, 350, 351, 'Live'),
+(282, 1, 350, 353, 'Live'),
+(283, 1, 350, 352, 'Live'),
+(284, 1, 350, 354, 'Live');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_salaries`
+--
+
+CREATE TABLE `tbl_salaries` (
+  `id` int(11) NOT NULL,
+  `month` varchar(11) DEFAULT NULL,
+  `month_no` int(11) DEFAULT NULL,
+  `year` varchar(11) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `total_amount` float DEFAULT NULL,
+  `details_info` mediumtext DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `payment_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_sales`
+--
+
+CREATE TABLE `tbl_sales` (
+  `id` bigint(55) NOT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `employee_id` int(11) DEFAULT NULL,
+  `sale_no` varchar(55) NOT NULL DEFAULT '000000',
+  `total_items` int(11) DEFAULT NULL,
+  `sub_total` float DEFAULT NULL,
+  `given_amount` float DEFAULT NULL,
+  `paid_amount` float DEFAULT NULL,
+  `change_amount` float DEFAULT NULL,
+  `previous_due` float DEFAULT NULL,
+  `due_amount` float DEFAULT NULL,
+  `disc` varchar(11) DEFAULT NULL,
+  `disc_actual` float DEFAULT NULL,
+  `vat` float DEFAULT NULL,
+  `rounding` float DEFAULT NULL,
+  `total_payable` float DEFAULT NULL,
+  `close_time` varchar(30) DEFAULT NULL,
+  `total_item_discount_amount` float DEFAULT NULL,
+  `sub_total_with_discount` float DEFAULT NULL,
+  `sub_total_discount_amount` float DEFAULT NULL,
+  `total_discount_amount` float DEFAULT NULL,
+  `delivery_charge` float DEFAULT NULL,
+  `charge_type` varchar(55) DEFAULT NULL,
+  `sub_total_discount_value` varchar(11) NOT NULL,
+  `sub_total_discount_type` varchar(20) NOT NULL,
+  `sale_date` varchar(20) NOT NULL,
+  `date_time` varchar(30) DEFAULT NULL,
+  `order_time` varchar(30) DEFAULT NULL,
+  `due_date` varchar(25) DEFAULT NULL,
+  `grand_total` float DEFAULT NULL,
+  `online_yes_no` tinyint(4) NOT NULL DEFAULT 1 COMMENT '1-POS NO,2-Online Yes',
+  `delivery_partner_id` int(11) DEFAULT NULL,
+  `delivery_status` varchar(55) DEFAULT NULL COMMENT '1-Sent,2-Returned,3-Cash Received',
+  `due_date_time` varchar(55) DEFAULT NULL,
+  `account_note` varchar(100) DEFAULT NULL,
+  `account_type` varchar(55) DEFAULT NULL,
+  `sale_vat_objects` text DEFAULT NULL,
+  `random_code` varchar(55) DEFAULT NULL,
+  `note` varchar(300) DEFAULT NULL,
+  `order_date_time` varchar(30) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_sales_details`
+--
+
+CREATE TABLE `tbl_sales_details` (
+  `id` bigint(55) NOT NULL,
+  `food_menu_id` int(11) DEFAULT NULL,
+  `qty` float DEFAULT NULL,
+  `menu_price_without_discount` float DEFAULT NULL,
+  `menu_price_with_discount` float DEFAULT NULL,
+  `menu_unit_price` float DEFAULT NULL,
+  `purchase_price` float DEFAULT NULL,
+  `menu_vat_percentage` float DEFAULT NULL,
+  `menu_taxes` text DEFAULT NULL,
+  `menu_discount_value` varchar(11) DEFAULT NULL,
+  `discount_type` varchar(30) DEFAULT NULL,
+  `menu_note` varchar(255) DEFAULT NULL,
+  `discount_amount` float DEFAULT NULL,
+  `item_type` varchar(55) DEFAULT NULL,
+  `expiry_imei_serial` varchar(55) DEFAULT NULL,
+  `sales_id` int(11) DEFAULT NULL,
+  `is_promo_item` varchar(11) DEFAULT NULL,
+  `promo_parent_id` int(11) DEFAULT NULL,
+  `item_seller_id` int(11) DEFAULT NULL,
+  `delivery_status` varchar(55) DEFAULT NULL COMMENT '1-Sent,2-Returned,3-Cash Received',
+  `loyalty_point_earn` float DEFAULT NULL,
+  `created_at` varchar(25) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_sale_payments`
+--
+
+CREATE TABLE `tbl_sale_payments` (
+  `id` int(11) NOT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `payment_id` int(11) DEFAULT NULL,
+  `currency_type` int(11) DEFAULT NULL,
+  `multi_currency` varchar(10) DEFAULT NULL,
+  `multi_currency_rate` float DEFAULT NULL,
+  `amount` float DEFAULT NULL,
+  `usage_point` float DEFAULT NULL,
+  `sale_id` int(11) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `payment_name` varchar(100) DEFAULT NULL,
+  `payment_details` varchar(255) DEFAULT NULL,
+  `others_currency` varchar(255) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_sale_return`
+--
+
+CREATE TABLE `tbl_sale_return` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `sale_id` int(11) DEFAULT NULL,
+  `total_return_amount` float DEFAULT NULL,
+  `paid` float DEFAULT NULL,
+  `due` float DEFAULT NULL,
+  `payment_method_id` int(11) NOT NULL DEFAULT 1,
+  `note` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_sale_return_details`
+--
+
+CREATE TABLE `tbl_sale_return_details` (
+  `id` int(11) NOT NULL,
+  `sale_return_id` int(11) NOT NULL,
+  `sale_id` int(11) DEFAULT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `sale_quantity_amount` int(11) DEFAULT 0,
+  `return_quantity_amount` int(11) DEFAULT 0,
+  `item_type` varchar(55) DEFAULT NULL,
+  `expiry_imei_serial` varchar(55) DEFAULT NULL,
+  `menu_taxes` varchar(500) DEFAULT NULL,
+  `unit_price_in_sale` float DEFAULT NULL,
+  `unit_price_in_return` float DEFAULT NULL,
+  `user_id` int(11) DEFAULT 0,
+  `outlet_id` int(11) DEFAULT 0,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_service_times`
+--
+
+CREATE TABLE `tbl_service_times` (
+  `id` int(11) NOT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `description` varchar(300) DEFAULT NULL,
+  `status` varchar(11) NOT NULL DEFAULT 'Enable',
+  `service_image` varchar(55) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_servicing`
+--
+
+CREATE TABLE `tbl_servicing` (
+  `id` int(11) NOT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `product_name` varchar(55) DEFAULT NULL,
+  `product_model` varchar(55) DEFAULT NULL,
+  `problem_description` text DEFAULT NULL,
+  `receiving_date` varchar(55) DEFAULT NULL,
+  `delivery_date` varchar(55) DEFAULT NULL,
+  `servicing_charge` float DEFAULT NULL,
+  `paid_amount` float DEFAULT NULL,
+  `due_amount` float DEFAULT NULL,
+  `status` varchar(55) DEFAULT NULL,
+  `employee_id` int(11) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `payment_method_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_sessions`
+--
+
+CREATE TABLE `tbl_sessions` (
+  `id` varchar(128) NOT NULL,
+  `ip_address` varchar(45) NOT NULL,
+  `timestamp` int(10) UNSIGNED NOT NULL DEFAULT 0,
+  `data` blob NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_set_opening_stocks`
+--
+
+CREATE TABLE `tbl_set_opening_stocks` (
+  `id` bigint(255) NOT NULL,
+  `item_id` int(11) DEFAULT NULL,
+  `item_type` varchar(55) DEFAULT NULL,
+  `item_description` varchar(255) DEFAULT NULL,
+  `stock_quantity` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(10) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+CREATE TABLE `tbl_suppliers` (
+  `id` int(11) NOT NULL,
+  `name` varchar(55) DEFAULT NULL,
+  `contact_person` varchar(55) DEFAULT NULL,
+  `phone` varchar(30) DEFAULT NULL,
+  `email` varchar(55) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `opening_balance` int(11) DEFAULT 0,
+  `opening_balance_type` varchar(11) DEFAULT 'Credit',
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_supplier_payments`
+--
+
+CREATE TABLE `tbl_supplier_payments` (
+  `id` int(11) NOT NULL,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `supplier_id` int(11) DEFAULT NULL,
+  `amount` float DEFAULT NULL,
+  `note` varchar(255) DEFAULT NULL,
+  `payment_method_id` int(11) NOT NULL DEFAULT 1,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_time_zone`
+--
+
+CREATE TABLE `tbl_time_zone` (
+  `id` int(11) NOT NULL,
+  `country_code` varchar(25) CHARACTER SET utf32 COLLATE utf32_general_ci DEFAULT NULL,
+  `zone_name` varchar(55) CHARACTER SET utf32 COLLATE utf32_general_ci DEFAULT NULL,
+  `del_status` varchar(11) CHARACTER SET utf32 COLLATE utf32_general_ci DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Dumping data for table `tbl_time_zone`
+--
+
+INSERT INTO `tbl_time_zone` (`id`, `country_code`, `zone_name`, `del_status`) VALUES
+(1, 'AD', 'Europe/Andorra', 'Live'),
+(2, 'AE', 'Asia/Dubai', 'Live'),
+(3, 'AF', 'Asia/Kabul', 'Live'),
+(4, 'AG', 'America/Antigua', 'Live'),
+(5, 'AI', 'America/Anguilla', 'Live'),
+(6, 'AL', 'Europe/Tirane', 'Live'),
+(7, 'AM', 'Asia/Yerevan', 'Live'),
+(8, 'AO', 'Africa/Luanda', 'Live'),
+(9, 'AQ', 'Antarctica/McMurdo', 'Live'),
+(10, 'AQ', 'Antarctica/Casey', 'Live'),
+(11, 'AQ', 'Antarctica/Davis', 'Live'),
+(12, 'AQ', 'Antarctica/DumontDUrville', 'Live'),
+(13, 'AQ', 'Antarctica/Mawson', 'Live'),
+(14, 'AQ', 'Antarctica/Palmer', 'Live'),
+(15, 'AQ', 'Antarctica/Rothera', 'Live'),
+(16, 'AQ', 'Antarctica/Syowa', 'Live'),
+(17, 'AQ', 'Antarctica/Troll', 'Live'),
+(18, 'AQ', 'Antarctica/Vostok', 'Live'),
+(19, 'AR', 'America/Argentina/Buenos_Aires', 'Live'),
+(20, 'AR', 'America/Argentina/Cordoba', 'Live'),
+(21, 'AR', 'America/Argentina/Salta', 'Live'),
+(22, 'AR', 'America/Argentina/Jujuy', 'Live'),
+(23, 'AR', 'America/Argentina/Tucuman', 'Live'),
+(24, 'AR', 'America/Argentina/Catamarca', 'Live'),
+(25, 'AR', 'America/Argentina/La_Rioja', 'Live'),
+(26, 'AR', 'America/Argentina/San_Juan', 'Live'),
+(27, 'AR', 'America/Argentina/Mendoza', 'Live'),
+(28, 'AR', 'America/Argentina/San_Luis', 'Live'),
+(29, 'AR', 'America/Argentina/Rio_Gallegos', 'Live'),
+(30, 'AR', 'America/Argentina/Ushuaia', 'Live'),
+(31, 'AS', 'Pacific/Pago_Pago', 'Live'),
+(32, 'AT', 'Europe/Vienna', 'Live'),
+(33, 'AU', 'Australia/Lord_Howe', 'Live'),
+(34, 'AU', 'Antarctica/Macquarie', 'Live'),
+(35, 'AU', 'Australia/Hobart', 'Live'),
+(36, 'AU', 'Australia/Currie', 'Live'),
+(37, 'AU', 'Australia/Melbourne', 'Live'),
+(38, 'AU', 'Australia/Sydney', 'Live'),
+(39, 'AU', 'Australia/Broken_Hill', 'Live'),
+(40, 'AU', 'Australia/Brisbane', 'Live'),
+(41, 'AU', 'Australia/Lindeman', 'Live'),
+(42, 'AU', 'Australia/Adelaide', 'Live'),
+(43, 'AU', 'Australia/Darwin', 'Live'),
+(44, 'AU', 'Australia/Perth', 'Live'),
+(45, 'AU', 'Australia/Eucla', 'Live'),
+(46, 'AW', 'America/Aruba', 'Live'),
+(47, 'AX', 'Europe/Mariehamn', 'Live'),
+(48, 'AZ', 'Asia/Baku', 'Live'),
+(49, 'BA', 'Europe/Sarajevo', 'Live'),
+(50, 'BB', 'America/Barbados', 'Live'),
+(51, 'BD', 'Asia/Dhaka', 'Live'),
+(52, 'BE', 'Europe/Brussels', 'Live'),
+(53, 'BF', 'Africa/Ouagadougou', 'Live'),
+(54, 'BG', 'Europe/Sofia', 'Live'),
+(55, 'BH', 'Asia/Bahrain', 'Live'),
+(56, 'BI', 'Africa/Bujumbura', 'Live'),
+(57, 'BJ', 'Africa/Porto-Novo', 'Live'),
+(58, 'BL', 'America/St_Barthelemy', 'Live'),
+(59, 'BM', 'Atlantic/Bermuda', 'Live'),
+(60, 'BN', 'Asia/Brunei', 'Live'),
+(61, 'BO', 'America/La_Paz', 'Live'),
+(62, 'BQ', 'America/Kralendijk', 'Live'),
+(63, 'BR', 'America/Noronha', 'Live'),
+(64, 'BR', 'America/Belem', 'Live'),
+(65, 'BR', 'America/Fortaleza', 'Live'),
+(66, 'BR', 'America/Recife', 'Live'),
+(67, 'BR', 'America/Araguaina', 'Live'),
+(68, 'BR', 'America/Maceio', 'Live'),
+(69, 'BR', 'America/Bahia', 'Live'),
+(70, 'BR', 'America/Sao_Paulo', 'Live'),
+(71, 'BR', 'America/Campo_Grande', 'Live'),
+(72, 'BR', 'America/Cuiaba', 'Live'),
+(73, 'BR', 'America/Santarem', 'Live'),
+(74, 'BR', 'America/Porto_Velho', 'Live'),
+(75, 'BR', 'America/Boa_Vista', 'Live'),
+(76, 'BR', 'America/Manaus', 'Live'),
+(77, 'BR', 'America/Eirunepe', 'Live'),
+(78, 'BR', 'America/Rio_Branco', 'Live'),
+(79, 'BS', 'America/Nassau', 'Live'),
+(80, 'BT', 'Asia/Thimphu', 'Live'),
+(81, 'BW', 'Africa/Gaborone', 'Live'),
+(82, 'BY', 'Europe/Minsk', 'Live'),
+(83, 'BZ', 'America/Belize', 'Live'),
+(84, 'CA', 'America/St_Johns', 'Live'),
+(85, 'CA', 'America/Halifax', 'Live'),
+(86, 'CA', 'America/Glace_Bay', 'Live'),
+(87, 'CA', 'America/Moncton', 'Live'),
+(88, 'CA', 'America/Goose_Bay', 'Live'),
+(89, 'CA', 'America/Blanc-Sablon', 'Live'),
+(90, 'CA', 'America/Toronto', 'Live'),
+(91, 'CA', 'America/Nipigon', 'Live'),
+(92, 'CA', 'America/Thunder_Bay', 'Live'),
+(93, 'CA', 'America/Iqaluit', 'Live'),
+(94, 'CA', 'America/Pangnirtung', 'Live'),
+(95, 'CA', 'America/Atikokan', 'Live'),
+(96, 'CA', 'America/Winnipeg', 'Live'),
+(97, 'CA', 'America/Rainy_River', 'Live'),
+(98, 'CA', 'America/Resolute', 'Live'),
+(99, 'CA', 'America/Rankin_Inlet', 'Live'),
+(100, 'CA', 'America/Regina', 'Live'),
+(101, 'CA', 'America/Swift_Current', 'Live'),
+(102, 'CA', 'America/Edmonton', 'Live'),
+(103, 'CA', 'America/Cambridge_Bay', 'Live'),
+(104, 'CA', 'America/Yellowknife', 'Live'),
+(105, 'CA', 'America/Inuvik', 'Live'),
+(106, 'CA', 'America/Creston', 'Live'),
+(107, 'CA', 'America/Dawson_Creek', 'Live'),
+(108, 'CA', 'America/Fort_Nelson', 'Live'),
+(109, 'CA', 'America/Vancouver', 'Live'),
+(110, 'CA', 'America/Whitehorse', 'Live'),
+(111, 'CA', 'America/Dawson', 'Live'),
+(112, 'CC', 'Indian/Cocos', 'Live'),
+(113, 'CD', 'Africa/Kinshasa', 'Live'),
+(114, 'CD', 'Africa/Lubumbashi', 'Live'),
+(115, 'CF', 'Africa/Bangui', 'Live'),
+(116, 'CG', 'Africa/Brazzaville', 'Live'),
+(117, 'CH', 'Europe/Zurich', 'Live'),
+(118, 'CI', 'Africa/Abidjan', 'Live'),
+(119, 'CK', 'Pacific/Rarotonga', 'Live'),
+(120, 'CL', 'America/Santiago', 'Live'),
+(121, 'CL', 'America/Punta_Arenas', 'Live'),
+(122, 'CL', 'Pacific/Easter', 'Live'),
+(123, 'CM', 'Africa/Douala', 'Live'),
+(124, 'CN', 'Asia/Shanghai', 'Live'),
+(125, 'CN', 'Asia/Urumqi', 'Live'),
+(126, 'CO', 'America/Bogota', 'Live'),
+(127, 'CR', 'America/Costa_Rica', 'Live'),
+(128, 'CU', 'America/Havana', 'Live'),
+(129, 'CV', 'Atlantic/Cape_Verde', 'Live'),
+(130, 'CW', 'America/Curacao', 'Live'),
+(131, 'CX', 'Indian/Christmas', 'Live'),
+(132, 'CY', 'Asia/Nicosia', 'Live'),
+(133, 'CY', 'Asia/Famagusta', 'Live'),
+(134, 'CZ', 'Europe/Prague', 'Live'),
+(135, 'DE', 'Europe/Berlin', 'Live'),
+(136, 'DE', 'Europe/Busingen', 'Live'),
+(137, 'DJ', 'Africa/Djibouti', 'Live'),
+(138, 'DK', 'Europe/Copenhagen', 'Live'),
+(139, 'DM', 'America/Dominica', 'Live'),
+(140, 'DO', 'America/Santo_Domingo', 'Live'),
+(141, 'DZ', 'Africa/Algiers', 'Live'),
+(142, 'EC', 'America/Guayaquil', 'Live'),
+(143, 'EC', 'Pacific/Galapagos', 'Live'),
+(144, 'EE', 'Europe/Tallinn', 'Live'),
+(145, 'EG', 'Africa/Cairo', 'Live'),
+(146, 'EH', 'Africa/El_Aaiun', 'Live'),
+(147, 'ER', 'Africa/Asmara', 'Live'),
+(148, 'ES', 'Europe/Madrid', 'Live'),
+(149, 'ES', 'Africa/Ceuta', 'Live'),
+(150, 'ES', 'Atlantic/Canary', 'Live'),
+(151, 'ET', 'Africa/Addis_Ababa', 'Live'),
+(152, 'FI', 'Europe/Helsinki', 'Live'),
+(153, 'FJ', 'Pacific/Fiji', 'Live'),
+(154, 'FK', 'Atlantic/Stanley', 'Live'),
+(155, 'FM', 'Pacific/Chuuk', 'Live'),
+(156, 'FM', 'Pacific/Pohnpei', 'Live'),
+(157, 'FM', 'Pacific/Kosrae', 'Live'),
+(158, 'FO', 'Atlantic/Faroe', 'Live'),
+(159, 'FR', 'Europe/Paris', 'Live'),
+(160, 'GA', 'Africa/Libreville', 'Live'),
+(161, 'GB', 'Europe/London', 'Live'),
+(162, 'GD', 'America/Grenada', 'Live'),
+(163, 'GE', 'Asia/Tbilisi', 'Live'),
+(164, 'GF', 'America/Cayenne', 'Live'),
+(165, 'GG', 'Europe/Guernsey', 'Live'),
+(166, 'GH', 'Africa/Accra', 'Live'),
+(167, 'GI', 'Europe/Gibraltar', 'Live'),
+(168, 'GL', 'America/Godthab', 'Live'),
+(169, 'GL', 'America/Danmarkshavn', 'Live'),
+(170, 'GL', 'America/Scoresbysund', 'Live'),
+(171, 'GL', 'America/Thule', 'Live'),
+(172, 'GM', 'Africa/Banjul', 'Live'),
+(173, 'GN', 'Africa/Conakry', 'Live'),
+(174, 'GP', 'America/Guadeloupe', 'Live'),
+(175, 'GQ', 'Africa/Malabo', 'Live'),
+(176, 'GR', 'Europe/Athens', 'Live'),
+(177, 'GS', 'Atlantic/South_Georgia', 'Live'),
+(178, 'GT', 'America/Guatemala', 'Live'),
+(179, 'GU', 'Pacific/Guam', 'Live'),
+(180, 'GW', 'Africa/Bissau', 'Live'),
+(181, 'GY', 'America/Guyana', 'Live'),
+(182, 'HK', 'Asia/Hong_Kong', 'Live'),
+(183, 'HN', 'America/Tegucigalpa', 'Live'),
+(184, 'HR', 'Europe/Zagreb', 'Live'),
+(185, 'HT', 'America/Port-au-Prince', 'Live'),
+(186, 'HU', 'Europe/Budapest', 'Live'),
+(187, 'ID', 'Asia/Jakarta', 'Live'),
+(188, 'ID', 'Asia/Pontianak', 'Live'),
+(189, 'ID', 'Asia/Makassar', 'Live'),
+(190, 'ID', 'Asia/Jayapura', 'Live'),
+(191, 'IE', 'Europe/Dublin', 'Live'),
+(192, 'IL', 'Asia/Jerusalem', 'Live'),
+(193, 'IM', 'Europe/Isle_of_Man', 'Live'),
+(194, 'IN', 'Asia/Kolkata', 'Live'),
+(195, 'IO', 'Indian/Chagos', 'Live'),
+(196, 'IQ', 'Asia/Baghdad', 'Live'),
+(197, 'IR', 'Asia/Tehran', 'Live'),
+(198, 'IS', 'Atlantic/Reykjavik', 'Live'),
+(199, 'IT', 'Europe/Rome', 'Live'),
+(200, 'JE', 'Europe/Jersey', 'Live'),
+(201, 'JM', 'America/Jamaica', 'Live'),
+(202, 'JO', 'Asia/Amman', 'Live'),
+(203, 'JP', 'Asia/Tokyo', 'Live'),
+(204, 'KE', 'Africa/Nairobi', 'Live'),
+(205, 'KG', 'Asia/Bishkek', 'Live'),
+(206, 'KH', 'Asia/Phnom_Penh', 'Live'),
+(207, 'KI', 'Pacific/Tarawa', 'Live'),
+(208, 'KI', 'Pacific/Enderbury', 'Live'),
+(209, 'KI', 'Pacific/Kiritimati', 'Live'),
+(210, 'KM', 'Indian/Comoro', 'Live'),
+(211, 'KN', 'America/St_Kitts', 'Live'),
+(212, 'KP', 'Asia/Pyongyang', 'Live'),
+(213, 'KR', 'Asia/Seoul', 'Live'),
+(214, 'KW', 'Asia/Kuwait', 'Live'),
+(215, 'KY', 'America/Cayman', 'Live'),
+(216, 'KZ', 'Asia/Almaty', 'Live'),
+(217, 'KZ', 'Asia/Qyzylorda', 'Live'),
+(218, 'KZ', 'Asia/Aqtobe', 'Live'),
+(219, 'KZ', 'Asia/Aqtau', 'Live'),
+(220, 'KZ', 'Asia/Atyrau', 'Live'),
+(221, 'KZ', 'Asia/Oral', 'Live'),
+(222, 'LA', 'Asia/Vientiane', 'Live'),
+(223, 'LB', 'Asia/Beirut', 'Live'),
+(224, 'LC', 'America/St_Lucia', 'Live'),
+(225, 'LI', 'Europe/Vaduz', 'Live'),
+(226, 'LK', 'Asia/Colombo', 'Live'),
+(227, 'LR', 'Africa/Monrovia', 'Live'),
+(228, 'LS', 'Africa/Maseru', 'Live'),
+(229, 'LT', 'Europe/Vilnius', 'Live'),
+(230, 'LU', 'Europe/Luxembourg', 'Live'),
+(231, 'LV', 'Europe/Riga', 'Live'),
+(232, 'LY', 'Africa/Tripoli', 'Live'),
+(233, 'MA', 'Africa/Casablanca', 'Live'),
+(234, 'MC', 'Europe/Monaco', 'Live'),
+(235, 'MD', 'Europe/Chisinau', 'Live'),
+(236, 'ME', 'Europe/Podgorica', 'Live'),
+(237, 'MF', 'America/Marigot', 'Live'),
+(238, 'MG', 'Indian/Antananarivo', 'Live'),
+(239, 'MH', 'Pacific/Majuro', 'Live'),
+(240, 'MH', 'Pacific/Kwajalein', 'Live'),
+(241, 'MK', 'Europe/Skopje', 'Live'),
+(242, 'ML', 'Africa/Bamako', 'Live'),
+(243, 'MM', 'Asia/Yangon', 'Live'),
+(244, 'MN', 'Asia/Ulaanbaatar', 'Live'),
+(245, 'MN', 'Asia/Hovd', 'Live'),
+(246, 'MN', 'Asia/Choibalsan', 'Live'),
+(247, 'MO', 'Asia/Macau', 'Live'),
+(248, 'MP', 'Pacific/Saipan', 'Live'),
+(249, 'MQ', 'America/Martinique', 'Live'),
+(250, 'MR', 'Africa/Nouakchott', 'Live'),
+(251, 'MS', 'America/Montserrat', 'Live'),
+(252, 'MT', 'Europe/Malta', 'Live'),
+(253, 'MU', 'Indian/Mauritius', 'Live'),
+(254, 'MV', 'Indian/Maldives', 'Live'),
+(255, 'MW', 'Africa/Blantyre', 'Live'),
+(256, 'MX', 'America/Mexico_City', 'Live'),
+(257, 'MX', 'America/Cancun', 'Live'),
+(258, 'MX', 'America/Merida', 'Live'),
+(259, 'MX', 'America/Monterrey', 'Live'),
+(260, 'MX', 'America/Matamoros', 'Live'),
+(261, 'MX', 'America/Mazatlan', 'Live'),
+(262, 'MX', 'America/Chihuahua', 'Live'),
+(263, 'MX', 'America/Ojinaga', 'Live'),
+(264, 'MX', 'America/Hermosillo', 'Live'),
+(265, 'MX', 'America/Tijuana', 'Live'),
+(266, 'MX', 'America/Bahia_Banderas', 'Live'),
+(267, 'MY', 'Asia/Kuala_Lumpur', 'Live'),
+(268, 'MY', 'Asia/Kuching', 'Live'),
+(269, 'MZ', 'Africa/Maputo', 'Live'),
+(270, 'NA', 'Africa/Windhoek', 'Live'),
+(271, 'NC', 'Pacific/Noumea', 'Live'),
+(272, 'NE', 'Africa/Niamey', 'Live'),
+(273, 'NF', 'Pacific/Norfolk', 'Live'),
+(274, 'NG', 'Africa/Lagos', 'Live'),
+(275, 'NI', 'America/Managua', 'Live'),
+(276, 'NL', 'Europe/Amsterdam', 'Live'),
+(277, 'NO', 'Europe/Oslo', 'Live'),
+(278, 'NP', 'Asia/Kathmandu', 'Live'),
+(279, 'NR', 'Pacific/Nauru', 'Live'),
+(280, 'NU', 'Pacific/Niue', 'Live'),
+(281, 'NZ', 'Pacific/Auckland', 'Live'),
+(282, 'NZ', 'Pacific/Chatham', 'Live'),
+(283, 'OM', 'Asia/Muscat', 'Live'),
+(284, 'PA', 'America/Panama', 'Live'),
+(285, 'PE', 'America/Lima', 'Live'),
+(286, 'PF', 'Pacific/Tahiti', 'Live'),
+(287, 'PF', 'Pacific/Marquesas', 'Live'),
+(288, 'PF', 'Pacific/Gambier', 'Live'),
+(289, 'PG', 'Pacific/Port_Moresby', 'Live'),
+(290, 'PG', 'Pacific/Bougainville', 'Live'),
+(291, 'PH', 'Asia/Manila', 'Live'),
+(292, 'PK', 'Asia/Karachi', 'Live'),
+(293, 'PL', 'Europe/Warsaw', 'Live'),
+(294, 'PM', 'America/Miquelon', 'Live'),
+(295, 'PN', 'Pacific/Pitcairn', 'Live'),
+(296, 'PR', 'America/Puerto_Rico', 'Live'),
+(297, 'PS', 'Asia/Gaza', 'Live'),
+(298, 'PS', 'Asia/Hebron', 'Live'),
+(299, 'PT', 'Europe/Lisbon', 'Live'),
+(300, 'PT', 'Atlantic/Madeira', 'Live'),
+(301, 'PT', 'Atlantic/Azores', 'Live'),
+(302, 'PW', 'Pacific/Palau', 'Live'),
+(303, 'PY', 'America/Asuncion', 'Live'),
+(304, 'QA', 'Asia/Qatar', 'Live'),
+(305, 'RE', 'Indian/Reunion', 'Live'),
+(306, 'RO', 'Europe/Bucharest', 'Live'),
+(307, 'RS', 'Europe/Belgrade', 'Live'),
+(308, 'RU', 'Europe/Kaliningrad', 'Live'),
+(309, 'RU', 'Europe/Moscow', 'Live'),
+(310, 'RU', 'Europe/Simferopol', 'Live'),
+(311, 'RU', 'Europe/Volgograd', 'Live'),
+(312, 'RU', 'Europe/Kirov', 'Live'),
+(313, 'RU', 'Europe/Astrakhan', 'Live'),
+(314, 'RU', 'Europe/Saratov', 'Live'),
+(315, 'RU', 'Europe/Ulyanovsk', 'Live'),
+(316, 'RU', 'Europe/Samara', 'Live'),
+(317, 'RU', 'Asia/Yekaterinburg', 'Live'),
+(318, 'RU', 'Asia/Omsk', 'Live'),
+(319, 'RU', 'Asia/Novosibirsk', 'Live'),
+(320, 'RU', 'Asia/Barnaul', 'Live'),
+(321, 'RU', 'Asia/Tomsk', 'Live'),
+(322, 'RU', 'Asia/Novokuznetsk', 'Live'),
+(323, 'RU', 'Asia/Krasnoyarsk', 'Live'),
+(324, 'RU', 'Asia/Irkutsk', 'Live'),
+(325, 'RU', 'Asia/Chita', 'Live'),
+(326, 'RU', 'Asia/Yakutsk', 'Live'),
+(327, 'RU', 'Asia/Khandyga', 'Live'),
+(328, 'RU', 'Asia/Vladivostok', 'Live'),
+(329, 'RU', 'Asia/Ust-Nera', 'Live'),
+(330, 'RU', 'Asia/Magadan', 'Live'),
+(331, 'RU', 'Asia/Sakhalin', 'Live'),
+(332, 'RU', 'Asia/Srednekolymsk', 'Live'),
+(333, 'RU', 'Asia/Kamchatka', 'Live'),
+(334, 'RU', 'Asia/Anadyr', 'Live'),
+(335, 'RW', 'Africa/Kigali', 'Live'),
+(336, 'SA', 'Asia/Riyadh', 'Live'),
+(337, 'SB', 'Pacific/Guadalcanal', 'Live'),
+(338, 'SC', 'Indian/Mahe', 'Live'),
+(339, 'SD', 'Africa/Khartoum', 'Live'),
+(340, 'SE', 'Europe/Stockholm', 'Live'),
+(341, 'SG', 'Asia/Singapore', 'Live'),
+(342, 'SH', 'Atlantic/St_Helena', 'Live'),
+(343, 'SI', 'Europe/Ljubljana', 'Live'),
+(344, 'SJ', 'Arctic/Longyearbyen', 'Live'),
+(345, 'SK', 'Europe/Bratislava', 'Live'),
+(346, 'SL', 'Africa/Freetown', 'Live'),
+(347, 'SM', 'Europe/San_Marino', 'Live'),
+(348, 'SN', 'Africa/Dakar', 'Live'),
+(349, 'SO', 'Africa/Mogadishu', 'Live'),
+(350, 'SR', 'America/Paramaribo', 'Live'),
+(351, 'SS', 'Africa/Juba', 'Live'),
+(352, 'ST', 'Africa/Sao_Tome', 'Live'),
+(353, 'SV', 'America/El_Salvador', 'Live'),
+(354, 'SX', 'America/Lower_Princes', 'Live'),
+(355, 'SY', 'Asia/Damascus', 'Live'),
+(356, 'SZ', 'Africa/Mbabane', 'Live'),
+(357, 'TC', 'America/Grand_Turk', 'Live'),
+(358, 'TD', 'Africa/Ndjamena', 'Live'),
+(359, 'TF', 'Indian/Kerguelen', 'Live'),
+(360, 'TG', 'Africa/Lome', 'Live'),
+(361, 'TH', 'Asia/Bangkok', 'Live'),
+(362, 'TJ', 'Asia/Dushanbe', 'Live'),
+(363, 'TK', 'Pacific/Fakaofo', 'Live'),
+(364, 'TL', 'Asia/Dili', 'Live'),
+(365, 'TM', 'Asia/Ashgabat', 'Live'),
+(366, 'TN', 'Africa/Tunis', 'Live'),
+(367, 'TO', 'Pacific/Tongatapu', 'Live'),
+(368, 'TR', 'Europe/Istanbul', 'Live'),
+(369, 'TT', 'America/Port_of_Spain', 'Live'),
+(370, 'TV', 'Pacific/Funafuti', 'Live'),
+(371, 'TW', 'Asia/Taipei', 'Live'),
+(372, 'TZ', 'Africa/Dar_es_Salaam', 'Live'),
+(373, 'UA', 'Europe/Kiev', 'Live'),
+(374, 'UA', 'Europe/Uzhgorod', 'Live'),
+(375, 'UA', 'Europe/Zaporozhye', 'Live'),
+(376, 'UG', 'Africa/Kampala', 'Live'),
+(377, 'UM', 'Pacific/Midway', 'Live'),
+(378, 'UM', 'Pacific/Wake', 'Live'),
+(379, 'US', 'America/New_York', 'Live'),
+(380, 'US', 'America/Detroit', 'Live'),
+(381, 'US', 'America/Kentucky/Louisville', 'Live'),
+(382, 'US', 'America/Kentucky/Monticello', 'Live'),
+(383, 'US', 'America/Indiana/Indianapolis', 'Live'),
+(384, 'US', 'America/Indiana/Vincennes', 'Live'),
+(385, 'US', 'America/Indiana/Winamac', 'Live'),
+(386, 'US', 'America/Indiana/Marengo', 'Live'),
+(387, 'US', 'America/Indiana/Petersburg', 'Live'),
+(388, 'US', 'America/Indiana/Vevay', 'Live'),
+(389, 'US', 'America/Chicago', 'Live'),
+(390, 'US', 'America/Indiana/Tell_City', 'Live'),
+(391, 'US', 'America/Indiana/Knox', 'Live'),
+(392, 'US', 'America/Menominee', 'Live'),
+(393, 'US', 'America/North_Dakota/Center', 'Live'),
+(394, 'US', 'America/North_Dakota/New_Salem', 'Live'),
+(395, 'US', 'America/North_Dakota/Beulah', 'Live'),
+(396, 'US', 'America/Denver', 'Live'),
+(397, 'US', 'America/Boise', 'Live'),
+(398, 'US', 'America/Phoenix', 'Live'),
+(399, 'US', 'America/Los_Angeles', 'Live'),
+(400, 'US', 'America/Anchorage', 'Live'),
+(401, 'US', 'America/Juneau', 'Live'),
+(402, 'US', 'America/Sitka', 'Live'),
+(403, 'US', 'America/Metlakatla', 'Live'),
+(404, 'US', 'America/Yakutat', 'Live'),
+(405, 'US', 'America/Nome', 'Live'),
+(406, 'US', 'America/Adak', 'Live'),
+(407, 'US', 'Pacific/Honolulu', 'Live'),
+(408, 'UY', 'America/Montevideo', 'Live'),
+(409, 'UZ', 'Asia/Samarkand', 'Live'),
+(410, 'UZ', 'Asia/Tashkent', 'Live'),
+(411, 'VA', 'Europe/Vatican', 'Live'),
+(412, 'VC', 'America/St_Vincent', 'Live'),
+(413, 'VE', 'America/Caracas', 'Live'),
+(414, 'VG', 'America/Tortola', 'Live'),
+(415, 'VI', 'America/St_Thomas', 'Live'),
+(416, 'VN', 'Asia/Ho_Chi_Minh', 'Live'),
+(417, 'VU', 'Pacific/Efate', 'Live'),
+(418, 'WF', 'Pacific/Wallis', 'Live'),
+(419, 'WS', 'Pacific/Apia', 'Live'),
+(420, 'YE', 'Asia/Aden', 'Live'),
+(421, 'YT', 'Indian/Mayotte', 'Live'),
+(422, 'ZA', 'Africa/Johannesburg', 'Live'),
+(423, 'ZM', 'Africa/Lusaka', 'Live'),
+(424, 'ZW', 'Africa/Harare', 'Live');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_transfer`
+--
+
+CREATE TABLE `tbl_transfer` (
+  `id` int(11) NOT NULL,
+  `transfer_type` int(11) NOT NULL DEFAULT 1,
+  `reference_no` varchar(55) DEFAULT NULL,
+  `date` varchar(30) DEFAULT NULL,
+  `received_date` varchar(30) DEFAULT NULL,
+  `note_for_sender` varchar(300) DEFAULT NULL,
+  `note_for_receiver` varchar(300) DEFAULT NULL,
+  `from_outlet_id` int(11) DEFAULT NULL,
+  `to_outlet_id` int(11) DEFAULT NULL,
+  `status` int(11) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_transfer_items`
+--
+
+CREATE TABLE `tbl_transfer_items` (
+  `id` int(11) NOT NULL,
+  `status` int(11) DEFAULT NULL,
+  `ingredient_id` int(11) DEFAULT NULL,
+  `quantity_amount` float DEFAULT NULL,
+  `transfer_id` int(11) DEFAULT NULL,
+  `item_type` varchar(55) NOT NULL,
+  `expiry_imei_serial` varchar(255) DEFAULT NULL,
+  `from_outlet_id` int(11) DEFAULT NULL,
+  `to_outlet_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_units`
+--
+
+CREATE TABLE `tbl_units` (
+  `id` int(11) NOT NULL,
+  `unit_name` varchar(55) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_users`
+--
+
+CREATE TABLE `tbl_users` (
+  `id` int(11) NOT NULL,
+  `full_name` varchar(55) NOT NULL,
+  `phone` varchar(30) NOT NULL,
+  `email_address` varchar(55) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `designation` varchar(11) DEFAULT NULL,
+  `printer_id` int(11) DEFAULT NULL,
+  `open_cash_drawer` varchar(55) NOT NULL DEFAULT 'No',
+  `commission` float DEFAULT NULL,
+  `photo` varchar(255) DEFAULT NULL,
+  `salary` float DEFAULT NULL,
+  `will_login` varchar(20) NOT NULL DEFAULT 'No',
+  `role` int(11) DEFAULT NULL,
+  `account_creation_date` varchar(3055) DEFAULT NULL,
+  `language` varchar(55) NOT NULL DEFAULT 'english',
+  `last_login` varchar(55) DEFAULT NULL,
+  `active_status` varchar(11) NOT NULL DEFAULT 'Active',
+  `question` varchar(250) DEFAULT NULL,
+  `answer` varchar(250) DEFAULT NULL,
+  `sale_price_modify` varchar(11) NOT NULL DEFAULT 'No',
+  `discount_permission_code` varchar(55) DEFAULT NULL,
+  `discount_amt` varchar(11) DEFAULT NULL,
+  `start_date` varchar(55) DEFAULT NULL,
+  `end_date` varchar(55) DEFAULT NULL,
+  `is_saas` varchar(11) NOT NULL DEFAULT 'No',
+  `outlet_id` varchar(55) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Dumping data for table `tbl_users`
+--
+
+INSERT INTO `tbl_users` (`id`, `full_name`, `phone`, `email_address`, `password`, `designation`, `printer_id`, `open_cash_drawer`, `commission`, `photo`, `salary`, `will_login`, `role`, `account_creation_date`, `language`, `last_login`, `active_status`, `question`, `answer`, `sale_price_modify`, `discount_permission_code`, `discount_amt`, `start_date`, `end_date`, `is_saas`, `outlet_id`, `company_id`, `del_status`) VALUES
+(1, 'Demo Admin', '01812391633', 'admin@doorsoft.co', 'e10adc3949ba59abbe56e057f20f883e', NULL, NULL, 'No', 0, NULL, 0, 'Yes', 1, '2018-02-17 07:28:32', 'english', '2025-01-19 14:56:53', 'Active', 'What is the name of your first pet?', 'Micky', 'Yes', 'WA69', '7%', '2024-05-10', '2024-09-30', 'Yes', NULL, 1, 'Live');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_variations`
+--
+
+CREATE TABLE `tbl_variations` (
+  `id` int(11) NOT NULL,
+  `variation_name` varchar(55) DEFAULT NULL,
+  `variation_value` varchar(300) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `company_id` int(11) DEFAULT 0,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_warranties`
+--
+
+CREATE TABLE `tbl_warranties` (
+  `id` int(11) NOT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `customer_name` varchar(55) DEFAULT NULL,
+  `customer_mobile` varchar(30) DEFAULT NULL,
+  `product_name` varchar(55) DEFAULT NULL,
+  `product_serial_no` varchar(100) DEFAULT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `receiving_date` varchar(30) DEFAULT NULL,
+  `delivery_date` varchar(30) DEFAULT NULL,
+  `current_status` varchar(25) DEFAULT NULL,
+  `added_date` varchar(55) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `outlet_id` int(11) DEFAULT NULL,
+  `company_id` int(11) UNSIGNED DEFAULT NULL,
+  `del_status` varchar(11) DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_wishlist`
+--
+
+CREATE TABLE `tbl_wishlist` (
+  `id` int(11) NOT NULL,
+  `customer_id` int(55) DEFAULT NULL,
+  `product_id` int(11) DEFAULT NULL,
+  `added_date` varchar(25) DEFAULT NULL,
+  `company_id` int(11) DEFAULT NULL,
+  `del_status` varchar(11) NOT NULL DEFAULT 'Live'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+
+ALTER TABLE `tbl_access`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_areas`
+--
+ALTER TABLE `tbl_areas`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_attendance`
+--
+ALTER TABLE `tbl_attendance`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_banners`
+--
+ALTER TABLE `tbl_banners`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_bookings`
+--
+ALTER TABLE `tbl_bookings`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_brands`
+--
+ALTER TABLE `tbl_brands`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_combo_items`
+--
+ALTER TABLE `tbl_combo_items`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_combo_item_sales`
+--
+ALTER TABLE `tbl_combo_item_sales`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_companies`
+--
+ALTER TABLE `tbl_companies`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_contacts`
+--
+ALTER TABLE `tbl_contacts`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_counters`
+--
+ALTER TABLE `tbl_counters`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_customers`
+--
+ALTER TABLE `tbl_customers`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_customer_due_receives`
+--
+ALTER TABLE `tbl_customer_due_receives`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `outlet_id_slow` (`id`);
+
+--
+-- Indexes for table `tbl_customer_groups`
+--
+ALTER TABLE `tbl_customer_groups`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_damages`
+--
+ALTER TABLE `tbl_damages`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_damage_details`
+--
+ALTER TABLE `tbl_damage_details`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `slow` (`item_id`,`outlet_id`,`del_status`);
+
+--
+-- Indexes for table `tbl_delivery_partners`
+--
+ALTER TABLE `tbl_delivery_partners`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_denominations`
+--
+ALTER TABLE `tbl_denominations`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_deposits`
+--
+ALTER TABLE `tbl_deposits`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_ecommerce`
+--
+ALTER TABLE `tbl_ecommerce`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_expenses`
+--
+ALTER TABLE `tbl_expenses`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_expense_items`
+--
+ALTER TABLE `tbl_expense_items`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_faqs`
+--
+ALTER TABLE `tbl_faqs`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_fixed_asset_items`
+--
+ALTER TABLE `tbl_fixed_asset_items`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_fixed_asset_stocks`
+--
+ALTER TABLE `tbl_fixed_asset_stocks`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_fixed_asset_stock_details`
+--
+ALTER TABLE `tbl_fixed_asset_stock_details`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_fixed_asset_stock_outs`
+--
+ALTER TABLE `tbl_fixed_asset_stock_outs`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_fixed_asset_stock_out_details`
+--
+ALTER TABLE `tbl_fixed_asset_stock_out_details`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_flash_sales`
+--
+ALTER TABLE `tbl_flash_sales`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_flash_sale_items`
+--
+ALTER TABLE `tbl_flash_sale_items`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_holds`
+--
+ALTER TABLE `tbl_holds`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_holds_details`
+--
+ALTER TABLE `tbl_holds_details`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_hold_combo_items`
+--
+ALTER TABLE `tbl_hold_combo_items`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_incomes`
+--
+ALTER TABLE `tbl_incomes`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_income_items`
+--
+ALTER TABLE `tbl_income_items`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_installments`
+--
+ALTER TABLE `tbl_installments`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `slow` (`item_id`,`outlet_id`,`del_status`);
+
+--
+-- Indexes for table `tbl_installment_items`
+--
+ALTER TABLE `tbl_installment_items`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_items`
+--
+ALTER TABLE `tbl_items`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `brand_id_slow` (`brand_id`);
+
+--
+-- Indexes for table `tbl_item_categories`
+--
+ALTER TABLE `tbl_item_categories`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `slow` (`del_status`);
+
+--
+-- Indexes for table `tbl_item_images`
+--
+ALTER TABLE `tbl_item_images`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_main_modules`
+--
+ALTER TABLE `tbl_main_modules`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_module_managements`
+--
+ALTER TABLE `tbl_module_managements`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_multiple_currencies`
+--
+ALTER TABLE `tbl_multiple_currencies`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_newsletters`
+--
+ALTER TABLE `tbl_newsletters`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_notifications`
+--
+ALTER TABLE `tbl_notifications`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_outlets`
+--
+ALTER TABLE `tbl_outlets`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_payment_histories`
+--
+ALTER TABLE `tbl_payment_histories`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_payment_methods`
+--
+ALTER TABLE `tbl_payment_methods`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_plugins`
+--
+ALTER TABLE `tbl_plugins`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_pricing_plans`
+--
+ALTER TABLE `tbl_pricing_plans`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_printers`
+--
+ALTER TABLE `tbl_printers`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_product_ratings`
+--
+ALTER TABLE `tbl_product_ratings`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_promotions`
+--
+ALTER TABLE `tbl_promotions`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_purchase`
+--
+ALTER TABLE `tbl_purchase`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_purchase_details`
+--
+ALTER TABLE `tbl_purchase_details`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `slow` (`item_id`,`outlet_id`,`del_status`),
+  ADD KEY `purchase_id_slow` (`purchase_id`);
+
+--
+-- Indexes for table `tbl_purchase_payments`
+--
+ALTER TABLE `tbl_purchase_payments`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_purchase_return`
+--
+ALTER TABLE `tbl_purchase_return`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_purchase_return_details`
+--
+ALTER TABLE `tbl_purchase_return_details`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `slow` (`item_id`,`outlet_id`,`del_status`);
+
+--
+-- Indexes for table `tbl_quotations`
+--
+ALTER TABLE `tbl_quotations`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_quotation_details`
+--
+ALTER TABLE `tbl_quotation_details`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_racks`
+--
+ALTER TABLE `tbl_racks`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_register`
+--
+ALTER TABLE `tbl_register`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_roles`
+--
+ALTER TABLE `tbl_roles`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_role_access`
+--
+ALTER TABLE `tbl_role_access`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_salaries`
+--
+ALTER TABLE `tbl_salaries`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_sales`
+--
+ALTER TABLE `tbl_sales`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `sale_slow` (`customer_id`,`user_id`,`outlet_id`);
+
+--
+-- Indexes for table `tbl_sales_details`
+--
+ALTER TABLE `tbl_sales_details`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `slow` (`food_menu_id`,`outlet_id`,`del_status`),
+  ADD KEY `slow1` (`sales_id`),
+  ADD KEY `user_id_slow` (`user_id`),
+  ADD KEY `previous_id_slow` (`sales_id`);
+
+--
+-- Indexes for table `tbl_sale_payments`
+--
+ALTER TABLE `tbl_sale_payments`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_sale_return`
+--
+ALTER TABLE `tbl_sale_return`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_sale_return_details`
+--
+ALTER TABLE `tbl_sale_return_details`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `slow` (`item_id`,`outlet_id`,`del_status`);
+
+--
+-- Indexes for table `tbl_service_times`
+--
+ALTER TABLE `tbl_service_times`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_servicing`
+--
+ALTER TABLE `tbl_servicing`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_sessions`
+--
+ALTER TABLE `tbl_sessions`
+  ADD KEY `ci_sessions_timestamp` (`timestamp`);
+
+--
+-- Indexes for table `tbl_set_opening_stocks`
+--
+ALTER TABLE `tbl_set_opening_stocks`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_suppliers`
+--
+ALTER TABLE `tbl_suppliers`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_supplier_payments`
+--
+ALTER TABLE `tbl_supplier_payments`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_time_zone`
+--
+ALTER TABLE `tbl_time_zone`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_transfer`
+--
+ALTER TABLE `tbl_transfer`
+  ADD PRIMARY KEY (`id`) USING BTREE;
+
+--
+-- Indexes for table `tbl_transfer_items`
+--
+ALTER TABLE `tbl_transfer_items`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_units`
+--
+ALTER TABLE `tbl_units`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `slow` (`del_status`);
+
+--
+-- Indexes for table `tbl_users`
+--
+ALTER TABLE `tbl_users`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_variations`
+--
+ALTER TABLE `tbl_variations`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_warranties`
+--
+ALTER TABLE `tbl_warranties`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `tbl_wishlist`
+--
+ALTER TABLE `tbl_wishlist`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `tbl_access`
+--
+ALTER TABLE `tbl_access`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=355;
+
+--
+-- AUTO_INCREMENT for table `tbl_attendance`
+--
+ALTER TABLE `tbl_attendance`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_bookings`
+--
+ALTER TABLE `tbl_bookings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_brands`
+--
+ALTER TABLE `tbl_brands`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_combo_items`
+--
+ALTER TABLE `tbl_combo_items`
+  MODIFY `id` bigint(55) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_combo_item_sales`
+--
+ALTER TABLE `tbl_combo_item_sales`
+  MODIFY `id` bigint(255) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_companies`
+--
+ALTER TABLE `tbl_companies`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+
+--
+-- AUTO_INCREMENT for table `tbl_counters`
+--
+ALTER TABLE `tbl_counters`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_customers`
+--
+ALTER TABLE `tbl_customers`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `tbl_customer_due_receives`
+--
+ALTER TABLE `tbl_customer_due_receives`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_customer_groups`
+--
+ALTER TABLE `tbl_customer_groups`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_damages`
+--
+ALTER TABLE `tbl_damages`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_damage_details`
+--
+ALTER TABLE `tbl_damage_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_delivery_partners`
+--
+ALTER TABLE `tbl_delivery_partners`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_denominations`
+--
+ALTER TABLE `tbl_denominations`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `tbl_deposits`
+--
+ALTER TABLE `tbl_deposits`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_expenses`
+--
+ALTER TABLE `tbl_expenses`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_expense_items`
+--
+ALTER TABLE `tbl_expense_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_fixed_asset_items`
+--
+ALTER TABLE `tbl_fixed_asset_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_fixed_asset_stocks`
+--
+ALTER TABLE `tbl_fixed_asset_stocks`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_fixed_asset_stock_details`
+--
+ALTER TABLE `tbl_fixed_asset_stock_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_fixed_asset_stock_outs`
+--
+ALTER TABLE `tbl_fixed_asset_stock_outs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_fixed_asset_stock_out_details`
+--
+ALTER TABLE `tbl_fixed_asset_stock_out_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_holds`
+--
+ALTER TABLE `tbl_holds`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_holds_details`
+--
+ALTER TABLE `tbl_holds_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_hold_combo_items`
+--
+ALTER TABLE `tbl_hold_combo_items`
+  MODIFY `id` bigint(255) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_incomes`
+--
+ALTER TABLE `tbl_incomes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_income_items`
+--
+ALTER TABLE `tbl_income_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_installments`
+--
+ALTER TABLE `tbl_installments`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_installment_items`
+--
+ALTER TABLE `tbl_installment_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_items`
+--
+ALTER TABLE `tbl_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_item_categories`
+--
+ALTER TABLE `tbl_item_categories`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_main_modules`
+--
+ALTER TABLE `tbl_main_modules`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+
+--
+-- AUTO_INCREMENT for table `tbl_module_managements`
+--
+ALTER TABLE `tbl_module_managements`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=127;
+
+--
+-- AUTO_INCREMENT for table `tbl_multiple_currencies`
+--
+ALTER TABLE `tbl_multiple_currencies`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_notifications`
+--
+ALTER TABLE `tbl_notifications`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_outlets`
+--
+ALTER TABLE `tbl_outlets`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_payment_histories`
+--
+ALTER TABLE `tbl_payment_histories`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_payment_methods`
+--
+ALTER TABLE `tbl_payment_methods`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
+
+--
+-- AUTO_INCREMENT for table `tbl_plugins`
+--
+ALTER TABLE `tbl_plugins`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `tbl_pricing_plans`
+--
+ALTER TABLE `tbl_pricing_plans`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `tbl_printers`
+--
+ALTER TABLE `tbl_printers`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_promotions`
+--
+ALTER TABLE `tbl_promotions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_purchase`
+--
+ALTER TABLE `tbl_purchase`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_purchase_details`
+--
+ALTER TABLE `tbl_purchase_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_purchase_payments`
+--
+ALTER TABLE `tbl_purchase_payments`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_purchase_return`
+--
+ALTER TABLE `tbl_purchase_return`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_purchase_return_details`
+--
+ALTER TABLE `tbl_purchase_return_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_quotations`
+--
+ALTER TABLE `tbl_quotations`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_quotation_details`
+--
+ALTER TABLE `tbl_quotation_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_racks`
+--
+ALTER TABLE `tbl_racks`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_register`
+--
+ALTER TABLE `tbl_register`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_roles`
+--
+ALTER TABLE `tbl_roles`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `tbl_role_access`
+--
+ALTER TABLE `tbl_role_access`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=285;
+
+--
+-- AUTO_INCREMENT for table `tbl_salaries`
+--
+ALTER TABLE `tbl_salaries`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_sales`
+--
+ALTER TABLE `tbl_sales`
+  MODIFY `id` bigint(55) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_sales_details`
+--
+ALTER TABLE `tbl_sales_details`
+  MODIFY `id` bigint(55) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_sale_payments`
+--
+ALTER TABLE `tbl_sale_payments`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_sale_return`
+--
+ALTER TABLE `tbl_sale_return`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_sale_return_details`
+--
+ALTER TABLE `tbl_sale_return_details`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_servicing`
+--
+ALTER TABLE `tbl_servicing`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_set_opening_stocks`
+--
+ALTER TABLE `tbl_set_opening_stocks`
+  MODIFY `id` bigint(255) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_suppliers`
+--
+ALTER TABLE `tbl_suppliers`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_supplier_payments`
+--
+ALTER TABLE `tbl_supplier_payments`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_time_zone`
+--
+ALTER TABLE `tbl_time_zone`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=425;
+
+--
+-- AUTO_INCREMENT for table `tbl_transfer`
+--
+ALTER TABLE `tbl_transfer`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_transfer_items`
+--
+ALTER TABLE `tbl_transfer_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_units`
+--
+ALTER TABLE `tbl_units`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_users`
+--
+ALTER TABLE `tbl_users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `tbl_variations`
+--
+ALTER TABLE `tbl_variations`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `tbl_warranties`
+--
+ALTER TABLE `tbl_warranties`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+
+CREATE VIEW tbl_stock_detail AS
+(SELECT op.id, op.item_id,
+    op.item_type,
+    op.item_description as expiry_imei_serial,
+    op.stock_quantity,
+    op.outlet_id,
+    1 as type,
+    'Opening' as description
+     FROM tbl_set_opening_stocks op
+     WHERE  op.del_status='Live')
+UNION
+(SELECT pu.id,pu.item_id,
+    pu.item_type,
+    pu.expiry_imei_serial,
+    (pu.quantity_amount*i.conversion_rate) as stock_quantity,
+    pu.outlet_id,
+    1 as type,
+    'Purchase' as description
+    FROM tbl_purchase_details pu,tbl_items i
+    WHERE  pu.del_status='Live' AND pu.item_id=i.id)
+UNION
+(SELECT pr.id, pr.item_id,
+    pr.item_type,
+    pr.expiry_imei_serial,
+    pr.return_quantity_amount as stock_quantity,
+    pr.outlet_id,
+    2 as type,
+    'Purchase Return' as description
+    FROM tbl_purchase_return_details pr
+    WHERE  pr.del_status='Live')
+UNION
+(SELECT pri.id, pri.item_id,
+    pri.item_type,
+    pri.expiry_imei_serial_in as expiry_imei_serial,
+    pri.return_quantity_amount as stock_quantity,
+    pri.outlet_id,
+    1 as type,
+    'Purchase Return In' as description
+    FROM tbl_purchase_return_details pri
+    WHERE pri.return_status='taken_by_sup_pro_returned'
+    AND pri.del_status='Live')
+UNION
+(SELECT i_s.id, i_s.item_id,
+    i_s.item_type,
+    i_s.expiry_imei_serial,
+    i_s.quantity as stock_quantity,
+    i_s.outlet_id,
+    2 as type,
+    'Installment Sale' as description
+    FROM tbl_installments i_s
+    WHERE i_s.del_status='Live')
+UNION
+(SELECT s.id,s.food_menu_id as item_id,
+    s.item_type,
+    '' as expiry_imei_serial,
+    s.qty as stock_quantity,
+    s.outlet_id,
+    2 as type,
+    'Sale' as description
+    FROM tbl_sales_details s
+    WHERE (s.delivery_status = 'Sent' OR s.delivery_status = 'Cash Received') AND s.
+    del_status='Live')
+
+UNION
+(SELECT c.id, c.combo_item_id as item_id,
+	c.combo_item_type as item_type,
+	'' as expiry_imei_serial,
+	c.combo_item_qty as stock_quantity,
+	c.outlet_id,
+	2 as type,
+	'Combo Sale' as description
+    FROM tbl_combo_item_sales c
+    WHERE c.del_status='Live')
+
+UNION
+(SELECT s2.id, s2.food_menu_id as item_id,
+    s2.item_type,
+    s2.expiry_imei_serial,
+    0 as stock_quantity,
+    s2.outlet_id,
+    2 as type,
+    'Sale IMEI' as description
+    FROM tbl_sales_details s2
+    WHERE s2.expiry_imei_serial NOT IN (SELECT sr2.expiry_imei_serial
+        FROM tbl_sale_return_details sr2 WHERE sr2.item_id=s2.food_menu_id  AND s2.outlet_id=sr2.outlet_id)
+    AND s2.del_status='Live')
+UNION
+(SELECT sr.id, sr.item_id,
+    sr.item_type,
+    '' as expiry_imei_serial,
+    sr.return_quantity_amount as stock_quantity,
+    sr.outlet_id,
+    1 as type,
+    'Sale Return' as description
+    FROM tbl_sale_return_details sr
+    WHERE  sr.del_status='Live')
+UNION
+(SELECT d.id,  d.item_id,
+    d.item_type,
+    d.expiry_imei_serial,
+    d.damage_quantity as stock_quantity,
+    d.outlet_id,
+    2 as type,
+    'Damage' as description
+    FROM tbl_damage_details d
+    WHERE  d.del_status='Live')
+UNION
+(SELECT tou.id, tou.ingredient_id as item_id,
+    tou.item_type,
+    tou.expiry_imei_serial,
+    tou.quantity_amount as stock_quantity,
+    tou.outlet_id,
+    2 as type,
+    'Transfer Out' as description
+    FROM tbl_transfer_items tou
+    WHERE tou.from_outlet_id=tou.outlet_id  AND tou.del_status='Live')
+UNION
+(SELECT ti.id, ti.ingredient_id as item_id,
+    ti.item_type,
+    ti.expiry_imei_serial,
+    ti.quantity_amount as stock_quantity,
+    ti.to_outlet_id as outlet_id,
+    1 as type,
+    'Transfer In' as description
+    FROM tbl_transfer_items ti
+    WHERE ti.to_outlet_id!=ti.outlet_id AND ti.del_status='Live');
+    
+CREATE VIEW tbl_stock_detail2 AS
+(SELECT op.item_id,
+	op.item_type,
+	op.item_description as expiry_imei_serial,
+	op.stock_quantity,
+	op.outlet_id,
+	1 as type,
+	'Opening' as description
+     FROM tbl_set_opening_stocks op 
+     WHERE  op.del_status='Live')
+UNION
+(SELECT 
+    pu.item_id,
+    pu.item_type,
+    pu.expiry_imei_serial,
+    SUM(pu.quantity_amount * i.conversion_rate) as stock_quantity,
+    pu.outlet_id,
+    1 as type,
+    'Purchase' as description
+    FROM 
+        tbl_purchase_details pu
+    JOIN 
+        tbl_items i ON pu.item_id = i.id
+    WHERE 
+        pu.del_status = 'Live'
+    GROUP BY 
+        pu.item_id, pu.expiry_imei_serial, pu.item_type, pu.outlet_id)
+UNION
+(SELECT pr.item_id,
+	pr.item_type,
+	pr.expiry_imei_serial,
+	-pr.return_quantity_amount as stock_quantity,
+	pr.outlet_id,
+	2 as type,
+	'Purchase Return' as description
+    FROM tbl_purchase_return_details pr
+    WHERE  pr.del_status='Live')
+UNION
+(SELECT pri.item_id,
+	pri.item_type,
+	pri.expiry_imei_serial_in as expiry_imei_serial,
+	pri.return_quantity_amount as stock_quantity,
+	pri.outlet_id,
+	1 as type,
+	'Purchase Return In' as description
+    FROM tbl_purchase_return_details pri 
+    WHERE pri.return_status='taken_by_sup_pro_returned' 
+    AND pri.del_status='Live')
+UNION
+(SELECT s.food_menu_id as item_id,
+	s.item_type,
+	s.expiry_imei_serial,
+	-s.qty as stock_quantity,
+	s.outlet_id,
+	2 as type,
+	'Sale' as description
+    FROM tbl_sales_details s
+    WHERE (s.delivery_status = 'Sent' OR s.delivery_status = 'Cash Received') AND s.del_status='Live')
+
+UNION
+(SELECT c.combo_item_id as item_id,
+	c.combo_item_type as item_type,
+	'' as expiry_imei_serial,
+	-c.combo_item_qty as stock_quantity,
+	c.outlet_id,
+	2 as type,
+	'Combo Sale' as description
+    FROM tbl_combo_item_sales c
+    WHERE c.del_status='Live')
+
+UNION
+(SELECT  sr.item_id,
+	sr.item_type,
+	sr.expiry_imei_serial,
+	sr.return_quantity_amount as stock_quantity,
+	sr.outlet_id,
+	1 as type,
+	'Sale Return' as description
+    FROM tbl_sale_return_details sr 
+    WHERE  sr.del_status='Live')
+UNION
+(SELECT  d.item_id,
+	d.item_type,
+	d.expiry_imei_serial,
+	-d.damage_quantity as stock_quantity,
+	d.outlet_id,
+	2 as type,
+	'Damage' as description
+    FROM tbl_damage_details d 
+    WHERE  d.del_status='Live')
+UNION
+(SELECT tou.ingredient_id as item_id,
+	tou.item_type,
+	tou.expiry_imei_serial,
+	-tou.quantity_amount as stock_quantity,
+	tou.outlet_id,
+	2 as type,
+	'Transfer Out' as description
+    FROM tbl_transfer_items tou 
+    WHERE tou.from_outlet_id=tou.outlet_id  AND tou.del_status='Live')
+UNION
+(SELECT  ti.ingredient_id as item_id,
+	ti.item_type,
+	ti.expiry_imei_serial,
+	ti.quantity_amount as stock_quantity,
+	ti.to_outlet_id as outlet_id,
+	1 as type,
+	'Transfer In' as description
+    FROM tbl_transfer_items ti 
+    WHERE ti.to_outlet_id!=ti.outlet_id AND ti.del_status='Live');
+    
+INSERT INTO `tbl_outlets` (`id`, `outlet_name`, `outlet_code`, `address`, `phone`, `email`, `added_date`, `user_id`, `active_status`, `company_id`, `del_status`) VALUES
+(1, 'Door Soft', '000001', '3450 FM 1960 Rd W, Houston, TX 77068', '98765434321', '', '2024-08-27 21:56:24', 1, 'active', 1, 'Live');
+UPDATE `tbl_companies` SET `e_commerce_checker` = 'Yes' WHERE `tbl_companies`.`id` = 1;
+UPDATE `tbl_companies` SET `decimals_separator` = '.' WHERE `tbl_companies`.`id` = 1;
+
+INSERT INTO `tbl_banners` (`id`, `banner_img`, `banner_heading`, `banner_title`, `button_text`, `button_link`, `status`, `sort_id`, `added_date`, `user_id`, `company_id`, `del_status`) VALUES
+(0, '1742413070.png', '', '', '', '', 'Enable', NULL, '2025-03-20 01:37:50', 1, 1, 'Live');
+ 
+INSERT INTO `tbl_ecommerce` (`id`, `default_language`, `available_language`, `order_advance`, `social_link`, `otp_on_login`, `otp_on_signup`, `android_app_link`, `smtp_email_setting`, `sms_setting`, `payment_getway_setting`, `seo_meta_contetn`, `promotional_content`, `preloader_content`, `closable_notice`, `website_whitelabel`, `homepage_content_show_hide`, `contact_information`, `footer_description`, `company_id`, `del_status`) VALUES
+(1, 'English', 'Arabic,Bangla,English,French,Hindi,Sinhala,Spanish,Urdu,Vietnam', 'Only Delivary', '{\"facebook\":\"https:\\/\\/www.facebook.com\\/share\\/166DJuiyuib5DoK\\/\",\"instagram\":\"https:\\/\\/www.instagram.com\\/md.kamryuiyuiujjaman092?utm_source=qr&igsh=MW0zNmtyczE2aWoycA==\",\"twitter\":\"https:\\/\\/x.com\\/jjamaghjn_kam32837?t=ObICeOs-4nQcqUowimi9Mw&s=08\",\"tiktok\":\"https:\\/\\/www.tiktok.com\\/@saud0ghj7532?is_from_webapp=1&sender_device=pc\"}', 'Yes', 'Yes', '{\"android_app_link\":\"https:\\/\\/play.google.com\\/store\\/apps\\/details?id=com.instagram.android\",\"ios_app_link\":\"https:\\/\\/apps.apple.com\\/my\\/app\\/facebook\\/id284882215\"}', '{\"smtp_type\":\"gmail\",\"host_name\":\"smtp.gmail.com\",\"port_address\":\"587\",\"encryption\":\"tls\",\"user_name\":\"example@mail.com\",\"password\":\"xxxxx\",\"from_name\":\"Door soft\",\"from_email\":\"no-reply@offpos.com\",\"api_key\":\"\",\"smtp_enable_status\":\"Enable\"}', NULL, '{\"action_type_stripe\":\"Enable\",\"stripe_api_key\":\"xxxxxxx\",\"stripe_publishable_key\":\"xxxxx\",\"action_type_paypal\":\"Enable\",\"paypal_user_name\":\"XXXXXXXXXX\",\"paypal_password\":\"XXXXXXXXXX\",\"paypal_signature\":\"XXXXXXXXXX\"}', '{\"meta_author\":\"dfsdf\",\"meta_description\":\"sdf\",\"meta_keywords\":\"sd\",\"meta_og_type\":\"sdf\",\"meta_og_title\":\"sdf\",\"meta_og_site_name\":\"sdf\",\"meta_img\":\"\"}', '{\"promotional_notice_status\":\"Enable\",\"promotional_notice_image\":\"\"}', '{\"preloader_status\":\"Enable\",\"preloader_image\":\"15596bc4d1543858ea388c5c325cd182.gif\"}', '{\"closable_notice_status\":\"Enable\",\"closable_notice_text\":\"\"}', '{\"site_name\":\"Off POS - Retail POS and Stock Software\",\"site_footer\":\"Off POS - Retail POS and Stock Software\",\"site_title\":\"Door Soft\",\"site_link\":\"https:\\/\\/doorsoft-demo.com\\/demo\\/off_pos_ecommerce\\/\",\"site_logo\":\"9601ae8ccad5f7ffe6540cfa01f9480e.png\",\"site_favicon\":\"9f5556d78d1611eaa80808c227f26c47.ico\"}', '{\"top_category\":\"Top Category\",\"flash_sale\":\"Flash Sale\",\"best_selling\":\"Best Selling\",\"offer_product\":\"Offer Product\",\"latest_best_top\":\"Latest Best Top\",\"ratting\":\"Ratting\",\"product_search_display_option\":\"Product Name with Image\"}', NULL, 'Retail POS and Stock Software for all Kind of Shops', 1, 'Live');
+
+
